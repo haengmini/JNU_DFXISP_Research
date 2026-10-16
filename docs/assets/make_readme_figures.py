@@ -1,62 +1,83 @@
-"""Figures for the beginner-friendly README (run from anywhere):
+"""Paper-style overview figure for DFXISP and a label-only result chart (no explanatory sentences in either).
   python make_readme_figures.py <repo_root>
-Writes <repo_root>/docs/assets/overview_flow.png and summary_accuracy.png.
-Numbers are read from docs/experiments/2026-10-v2-board/results/final_live_comparison/comparison.csv (no retyped values).
+Writes <repo_root>/docs/assets/overview_architecture.(png|pdf|svg) and summary_accuracy.(png|pdf).
+Chart numbers are read from docs/experiments/2026-10-v2-board/results/final_live_comparison/comparison.csv.
+Architecture content follows hw/docs/NormalISP.md and hw/docs/LowlightISP.md (stage order), hw/docs/checker.md, and the Vivado
+block design (AMD DFX Controller, DFX Decoupler, AXI interconnect). Nothing in the architecture figure is a measurement.
+Optional Korean font: set DFXISP_FONT to a .ttf path.
 """
-import csv,sys
+import csv,os,sys
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch,FancyArrowPatch
+from matplotlib.patches import FancyArrowPatch,Rectangle
 from matplotlib import font_manager
-# Optional Korean font: set DFXISP_FONT to a .ttf path (e.g. Noto Sans KR); otherwise installed fonts are used.
-import os
 if os.environ.get('DFXISP_FONT') and Path(os.environ['DFXISP_FONT']).exists():font_manager.fontManager.addfont(os.environ['DFXISP_FONT'])
-plt.rcParams.update({'font.family':['Noto Sans KR','NanumGothic','DejaVu Sans'],'axes.unicode_minus':False,'svg.fonttype':'none'})
+plt.rcParams.update({'font.family':['Noto Sans KR','NanumGothic','DejaVu Sans'],'axes.unicode_minus':False,'svg.fonttype':'none','pdf.fonttype':42})
 R=Path(sys.argv[1]);A=R/'docs/assets';A.mkdir(parents=True,exist_ok=True)
-BLUE,ORANGE,GREEN,GRAY,DARK='#4c72b0','#dd8452','#55a868','#8795a4','#222222'
+INK='#1a1a1a';GRAYF='#eceff3';GRAYE='#6b7785';BLUE='#4c72b0';ORANGE='#dd8452';GREEN='#3f9a57';BUS='#cfd6de'
 
-# ---------- Figure 1: how the system works ----------
-fig,ax=plt.subplots(figsize=(15,5.6));ax.set_xlim(0,15);ax.set_ylim(-0.2,5.4);ax.axis('off')
-def box(x,y,w,h,txt,fc,tc='white',fs=13,ec=None):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.02,rounding_size=0.15',fc=fc,ec=ec or fc,lw=1.6))
-    ax.text(x+w/2,y+h/2,txt,ha='center',va='center',color=tc,fontsize=fs,fontweight='bold',linespacing=1.35)
-def arrow(x1,y1,x2,y2,c=DARK):ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle='-|>',mutation_scale=20,lw=2,color=c))
-def num(x,y,t):ax.text(x,y,t,fontsize=16,ha='center',va='center',color=DARK,fontweight='bold')
-ax.add_patch(FancyBboxPatch((3.35,0.2),8.2,4.55,boxstyle='round,pad=0.02,rounding_size=0.2',fc='#f4f6f8',ec=GRAY,lw=1.4,ls='--'))
-ax.text(7.45,4.5,'FPGA 칩 (ZCU104 보드)',ha='center',fontsize=12,color='#555')
-box(0.15,2.2,2.6,1.3,'카메라\n원본 데이터\n(RAW)',GRAY)
-box(3.7,2.2,2.5,1.3,'밝기 판단기\n(checker)',GREEN)
-ax.add_patch(FancyBboxPatch((6.75,0.5),4.5,3.6,boxstyle='round,pad=0.02,rounding_size=0.18',fc='white',ec=DARK,lw=2))
-ax.text(9.0,3.8,'교체되는 자리 (ISP)',ha='center',fontsize=12.5,fontweight='bold')
-box(7.0,2.5,4.0,0.85,'NormalISP  (밝은 장면용)',BLUE,fs=12)
-box(7.0,1.3,4.0,0.85,'LowlightISP  (어두운 장면용)',ORANGE,fs=12)
-ax.text(9.0,0.78,'둘 중 하나만 올라가 있음',ha='center',fontsize=10.5,color='#444')
-box(12.2,2.2,2.6,1.3,'물체 찾는 AI\n(DPU)',GRAY)
-arrow(2.78,2.85,3.67,2.85);arrow(6.23,2.85,6.72,2.85);arrow(11.28,2.85,12.17,2.85)
-arrow(4.95,2.17,6.7,1.72,GREEN)
-ax.text(4.0,1.55,'"어두워졌다!"\n→ 자리의 회로를 교체',fontsize=10.5,color='#2f6b3f',va='top',ha='left')
-num(1.45,1.8,'①');num(4.95,3.85,'②');num(9.0,4.38,'③');num(13.5,3.85,'④')
-ax.text(0.2,-0.05,'①  카메라가 찍은 원본 데이터가 들어옵니다.   ②  판단기가 장면의 밝기를 보고, 필요하면 ISP 회로를 바꿉니다.',fontsize=10.5,color='#333',va='center')
-ax.text(0.2,-0.5,'③  선택된 ISP가 원본 데이터를 사람이 보는 컬러 영상으로 바꿉니다.   ④  AI가 영상에서 사람, 자동차, 자전거의 위치를 찾습니다.',fontsize=10.5,color='#333',va='center')
-ax.set_ylim(-0.8,5.1)
-fig.suptitle('DFXISP가 하는 일: 밝기에 따라 영상 처리 회로(ISP)를 바꿔 끼웁니다',fontsize=16,fontweight='bold',y=0.99)
-fig.savefig(A/'overview_flow.png',dpi=200,bbox_inches='tight',facecolor='white');plt.close(fig)
+# ---------------- Overview (paper-style architecture) ----------------
+fig,ax=plt.subplots(figsize=(15,6.9));ax.set_xlim(0,30);ax.set_ylim(-0.6,13.3);ax.axis('off')
+def blk(x,y,w,h,txt,fc='white',ec=INK,fs=11,lw=1.6,tc=INK,bold=False):
+    ax.add_patch(Rectangle((x,y),w,h,fc=fc,ec=ec,lw=lw,zorder=2))
+    if txt:ax.text(x+w/2,y+h/2,txt,ha='center',va='center',fontsize=fs,color=tc,fontweight='bold' if bold else 'normal',linespacing=1.3,zorder=3)
+def arr(p,q,c=INK,lw=1.8,ls='-',both=False):
+    ax.add_patch(FancyArrowPatch(p,q,arrowstyle='<|-|>' if both else '-|>',mutation_scale=15,lw=lw,color=c,ls=ls,zorder=5,shrinkA=0,shrinkB=0))
+def line(xs,ys,c=INK,lw=1.8):ax.plot(xs,ys,color=c,lw=lw,zorder=4,solid_capstyle='butt')
+# processing system and memory (outside the PL)
+blk(0.3,6.3,4.9,2.6,'ARM Cortex-A53\n(PS, Linux)',GRAYF,GRAYE,12)
+blk(0.3,0.5,4.9,2.2,'DDR4\n(RAW 입력 / RGB 출력)',GRAYF,GRAYE,12)
+arr((2.75,6.3),(2.75,2.7),both=True)
+# programmable logic
+ax.add_patch(Rectangle((7.2,0.3),22.3,12.1,fc='none',ec=INK,lw=2.2,zorder=1))
+ax.text(7.7,11.85,'Programmable Logic (ZCU104)',fontsize=12.5,fontweight='bold',va='center')
+# AXI interconnect bar
+blk(7.7,0.8,21.3,1.1,'AXI Interconnect',BUS,GRAYE,11.5,bold=True)
+arr((5.2,1.1),(7.65,1.1),both=True)                       # DDR <-> bus
+line([5.2,6.55],[7.6,7.6]);line([6.55,6.55],[7.6,1.65]);arr((6.55,1.65),(7.65,1.65))   # PS control -> bus
+# static region
+ax.add_patch(Rectangle((7.8,3.1),9.7,7.9,fc='#f6f7f9',ec=GRAYE,lw=1.6,ls='--',zorder=1))
+ax.text(12.65,10.5,'Static Region',fontsize=12.5,fontweight='bold',ha='center',va='center',color='#333')
+blk(8.1,5.6,2.6,3.2,'DPU\n(INT8 검출기)',fs=10.5)
+blk(11.4,5.6,2.6,3.2,'Scene\nChecker\n(조도 판정)',fs=10.5)
+blk(14.7,5.6,2.6,3.2,'AMD DFX\nController',fs=10.5)
+for cx in (9.4,12.7,16.0):arr((cx,5.6),(cx,1.95),both=True)  # blocks <-> bus
+arr((14.0,7.2),(14.65,7.2),c=GREEN,lw=2.2)                # checker -> controller
+# decoupler between static and RP
+blk(17.7,3.1,1.3,7.9,'',fc='#c7cdd6',ec=INK,lw=1.6)
+ax.text(18.35,5.3,'DFX Decoupler',rotation=90,ha='center',va='center',fontsize=10.5,zorder=3)
+line([16.0,16.0],[8.8,9.9],c=GREEN,lw=2.2);arr((16.0,9.9),(19.35,9.9),c=GREEN,lw=2.2,ls='--')        # controller -> RP (partial reconfiguration)
+# reconfigurable partition
+ax.add_patch(Rectangle((19.0,3.1),10.2,7.9,fc='white',ec=INK,lw=2,zorder=1))
+ax.text(24.1,10.5,'Reconfigurable Partition (ISP)',fontsize=12.5,fontweight='bold',ha='center',va='center')
+blk(19.4,6.7,9.4,3.0,'',fc='#e8f0fa',ec=BLUE,lw=2)
+ax.text(24.1,9.1,'RM_NORMAL',fontsize=12,fontweight='bold',ha='center',va='center',color=BLUE,zorder=3)
+ax.text(24.1,7.75,'BLC → Gain → Demosaic\n→ AWB → CCM → Gamma',fontsize=10.5,ha='center',va='center',zorder=3,linespacing=1.4)
+blk(19.4,3.4,9.4,2.7,'',fc='#fcefe4',ec=ORANGE,lw=2)
+ax.text(24.1,5.65,'RM_LOW_LIGHT',fontsize=12,fontweight='bold',ha='center',va='center',color=ORANGE,zorder=3)
+ax.text(24.1,4.35,'2×2 Binning → BLC → Gain\n→ CCM → Gamma',fontsize=10.5,ha='center',va='center',zorder=3,linespacing=1.4)
+arr((24.1,3.1),(24.1,1.95),both=True)                    # RP <-> bus
+# legend (labels only)
+arr((7.7,-0.3),(8.7,-0.3));ax.text(8.9,-0.3,'AXI 데이터 및 제어',fontsize=10.5,va='center')
+arr((13.2,-0.3),(14.2,-0.3),c=GREEN,lw=2.2);ax.text(14.4,-0.3,'조도 판정 결과',fontsize=10.5,va='center')
+arr((18.6,-0.3),(19.6,-0.3),c=GREEN,lw=2.2,ls='--');ax.text(19.8,-0.3,'부분 재구성',fontsize=10.5,va='center')
+fig.suptitle('DFXISP 시스템 구조',fontsize=17,fontweight='bold',y=0.97)
+for ext in ('png','pdf','svg'):fig.savefig(A/f'overview_architecture.{ext}',dpi=220,bbox_inches='tight',facecolor='white')
+plt.close(fig)
 
-# ---------- Figure 2: simple result summary (DFX live, board) ----------
+# ---------------- Result chart: title, names, numbers only ----------------
 rows=list(csv.DictReader((R/'docs/experiments/2026-10-v2-board/results/final_live_comparison/comparison.csv').open()))
-fig,axs=plt.subplots(1,2,figsize=(14,5.6),sharey=True)
-for ax,model,name in zip(axs,('YOLOv8n','SSD-MobileNet'),('YOLOv8n','SSD-MobileNet')):
-    xs=range(3);labels=[('day','낮'),('night','밤'),('mixed','낮과 밤 섞음')]
-    for i,(s,_) in enumerate(labels):
-        r=next(x for x in rows if x['model']==model and x['subset']==s and x['mode']=='dfx_live')
-        b,m=float(r['baseline']),float(r['mean'])
-        ax.bar(i-0.2,b,0.38,color=GRAY,zorder=3,label='이전 모델' if i==0 else None);ax.bar(i+0.2,m,0.38,color=BLUE,zorder=3,label='새 모델 (낮과 밤 함께 학습)' if i==0 else None)
-        ax.text(i-0.2,b+0.012,f'{b:.2f}',ha='center',fontsize=12);ax.text(i+0.2,m+0.012,f'{m:.2f}',ha='center',fontsize=12,fontweight='bold')
-    ax.set_xticks(list(xs),[l for _,l in labels],fontsize=12);ax.set_ylim(0,0.8);ax.set_title(name,fontsize=15,pad=10);ax.grid(axis='y',color='#e2e2e2',zorder=0);ax.spines[['top','right']].set_visible(False)
-axs[0].set_ylabel('물체 찾기 정확도 (mAP50-95, 높을수록 좋음)',fontsize=12);axs[0].legend(loc='upper right',frameon=False,fontsize=11)
-fig.suptitle('실제 보드에서 잰 정확도: 밤에는 크게 좋아졌고, 낮에는 조금 낮아졌습니다',fontsize=16,fontweight='bold',y=1.0)
-fig.text(0.5,-0.02,'새 모델은 학습 3회(시드 3개)의 평균입니다. 이전 모델은 YOLO는 기존 배포 모델, SSD는 같은 가중치를 같은 방식으로 다시 변환하고 오류를 고친 모델입니다.',ha='center',fontsize=10.5,color='#444')
-fig.tight_layout();fig.savefig(A/'summary_accuracy.png',dpi=200,bbox_inches='tight',facecolor='white');plt.close(fig)
+fig,axs=plt.subplots(1,2,figsize=(14,5.2),sharey=True)
+for ax,model in zip(axs,('YOLOv8n','SSD-MobileNet')):
+    for i,(s,l) in enumerate([('day','주간'),('night','야간'),('mixed','혼합')]):
+        r=next(x for x in rows if x['model']==model and x['subset']==s and x['mode']=='dfx_live');b,m=float(r['baseline']),float(r['mean'])
+        ax.bar(i-.2,b,.38,color='#8795a4',edgecolor='black',lw=.8,hatch='//',zorder=3,label='기준 모델' if i==0 else None)
+        ax.bar(i+.2,m,.38,color='#3986c1',edgecolor='black',lw=.8,zorder=3,label='균형학습 모델' if i==0 else None)
+        ax.text(i-.2,b+.012,f'{b:.3f}',ha='center',fontsize=11);ax.text(i+.2,m+.012,f'{m:.3f}',ha='center',fontsize=11)
+    ax.set_xticks(range(3),['주간','야간','혼합'],fontsize=12);ax.set_ylim(0,.8);ax.set_title(model,fontsize=15,pad=10);ax.grid(axis='y',color='#e2e2e2',zorder=0);ax.spines[['top','right']].set_visible(False)
+axs[0].set_ylabel('mAP50-95 (DFX live)',fontsize=12);axs[0].legend(loc='upper right',frameon=False,fontsize=11)
+fig.suptitle('보드 실측 정확도',fontsize=16,fontweight='bold',y=1.0)
+fig.tight_layout();fig.savefig(A/'summary_accuracy.png',dpi=200,bbox_inches='tight',facecolor='white');fig.savefig(A/'summary_accuracy.pdf',bbox_inches='tight');plt.close(fig)
 print('ok',A)

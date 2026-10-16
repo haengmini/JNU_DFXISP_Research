@@ -2,6 +2,10 @@
 Fig1: absolute mAP50-95 on the board, DFX live (checker-driven), fixed Normal / fixed Lowlight(BLC16) replay; existing deployed model vs v2 (mean of 3 training seeds, dots = each seed). Numbers above bars only.
 Fig2: v2 minus existing model per seed (fixed-RM replay, paired frame bootstrap 95% CI).
 Fig3: Lowlight minus Normal within each model (ISP effect), per seed, 95% CI (test-frame resampling)."""
+# NOTE (repository copy): these scripts document how each figure was drawn. They expect the original working layout under
+# DFXISP_RESULTS (default: current directory), e.g. dfx_live/v2_quant/dfx_live/*.json, ssd/fix/..., seeds/seeds_board/... .
+# The same measurement JSON files are published under docs/experiments/2026-10-v2-board/results/ in a flattened layout, so re-drawing
+# from this repository requires adjusting the input paths below. Optional Korean font: set DFXISP_FONT to a .ttf path.
 import json
 from pathlib import Path
 import numpy as np
@@ -9,9 +13,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-font_manager.fontManager.addfont('/opt/data/home/.local/share/fonts/NotoSansKR.ttf')
+import os
+if os.environ.get('DFXISP_FONT'): font_manager.fontManager.addfont(os.environ['DFXISP_FONT'])
 plt.rcParams.update({'font.family': 'Noto Sans KR', 'axes.unicode_minus': False, 'font.size': 12})
-R = Path('/opt/data/work/blc16_dfx_board_20261014/v2_model_pilot'); OUT = R / 'figures'; OUT.mkdir(exist_ok=True)
+R = Path(os.environ.get('DFXISP_RESULTS', '.')); OUT = R / 'figures'; OUT.mkdir(exist_ok=True)
 dfx = json.loads((R / 'dfx_live/v2_quant/dfx_live/dfx_live_analysis.json').read_text())
 a3 = json.loads((R / 'seeds/seeds_board/analysis3.json').read_text())
 SUB = [('night', '야간'), ('day', '주간'), ('mixed', '혼합')]
@@ -36,7 +41,7 @@ for ax, (s, title) in zip(axs, SUB):
     ax.set_ylim(0, .78); ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False)
 axs[0].set_ylabel('mAP50-95 (보드 DPU, INT8)')
 h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(.5, -.02))
-fig.suptitle('YOLOv8n 보드 실측 — 기존 모델 대비 새 균형학습 모델', fontsize=17)
+fig.suptitle('YOLOv8n 보드 실측', fontsize=17)
 fig.tight_layout(rect=(0, .05, 1, .94)); p1 = OUT / 'fig1_board_absolute.png'; fig.savefig(p1, dpi=170, bbox_inches='tight'); plt.close(fig)
 
 # ---- Fig2
@@ -54,7 +59,7 @@ for ax, (s, title) in zip(axs, SUB):
 axs[0].set_ylabel('새 모델 − 기존 모델 (mAP50-95)')
 for si, c in enumerate(cols): axs[0].plot([], [], 'o', color=c, label=f'시드 {si}')
 h2, l2 = axs[0].get_legend_handles_labels(); fig.legend(h2, l2, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(.5, -.02)); axs[0].set_ylim(-.1, .21)
-fig.suptitle('기존 모델 대비 향상량 — 시드별, 프레임 부트스트랩 95% 신뢰구간', fontsize=16)
+fig.suptitle('YOLOv8n 향상량 (95% 신뢰구간)', fontsize=16)
 fig.tight_layout(rect=(0, .05, 1, .94)); p2 = OUT / 'fig2_gain_over_old.png'; fig.savefig(p2, dpi=170, bbox_inches='tight'); plt.close(fig)
 
 # ---- Fig3
@@ -68,7 +73,7 @@ for ax, (s, title) in zip(axs, SUB):
     ax.axhline(0, color='k', lw=1, zorder=2); ax.set_xticks(range(4), [n[1] for n in names]); ax.set_title(title, pad=12)
     ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False); ax.set_xlim(-.6, 3.6)
 axs[0].set_ylabel('Lowlight − Normal (mAP50-95)'); axs[0].set_ylim(-.07, .07)
-fig.suptitle('ISP 효과: 같은 모델에서 Lowlight(BLC16)와 Normal의 차이 (95% 신뢰구간)', fontsize=16)
+fig.suptitle('YOLOv8n ISP 효과 (95% 신뢰구간)', fontsize=16)
 fig.tight_layout(rect=(0, 0, 1, .94)); p3 = OUT / 'fig3_isp_effect.png'; fig.savefig(p3, dpi=170, bbox_inches='tight'); plt.close(fig)
 import csv
 with (OUT / 'fig1_data.csv').open('w') as f:
