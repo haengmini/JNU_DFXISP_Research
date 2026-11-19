@@ -46,6 +46,20 @@
 | **mAP50-95** | 물체를 얼마나 정확히 찾는지 나타내는 점수(0에서 1, 높을수록 좋음) |
 | **YOLOv8n, SSD-MobileNet** | 이 프로젝트에서 쓴 두 가지 물체 찾기 AI 모델 |
 
+## 이 연구를 따라 하려면: 저장소 순서
+
+이 저장소(`dfxisp`)가 연구의 **시작이자 최종 저장소**입니다. 여기서 연구 전체와 결과를 보고, 직접 따라 해 보려면 아래 선행 저장소를 순서대로 거치세요. 선행 저장소는 모두 공개되어 있습니다.
+
+| 순서 | 저장소 | 여기서 익히는 것 |
+|---|---|---|
+| 0 | [`JNU_Lab_Petalinux`](https://github.com/haengmini/JNU_Lab_Petalinux) | ZCU104 보드에서 PetaLinux를 올리고, Vitis HLS로 만든 가속기(행렬 곱셈 예제)를 리눅스에서 쓰는 기본 흐름 |
+| 1 | [`JNU_DFXISP_FPGA`](https://github.com/haengmini/JNU_DFXISP_FPGA) | DFXISP의 HLS 회로 소스, Vivado DFX 구현 흐름, 실제 RAW 샘플 데이터, 설계 사양(SPEC) |
+| 2 | [`JNU_DFXISP_AI`](https://github.com/haengmini/JNU_DFXISP_AI) | 물체 검출 모델(YOLOv8n, SSDLite-MobileNetV3) 가중치, 기준 ISP(C++), 데이터셋 내려받는 방법 |
+| 3 | `dfxisp` (이 저장소) | 위 내용을 합친 본 연구: 설계, 보드 구현(`hw/`), 실험 결과 |
+
+- ISP 처리 자체만 보고 싶다면 보드 없이 PC에서 실행되는 [`JNU_DFXISP_ISP`](https://github.com/haengmini/JNU_DFXISP_ISP)를 보세요. `default_ISP`와 `lowlight_ISP`의 C++ 구현, Python 기준 구현, 단계별 실험이 들어 있습니다. 설치 후 `make test` 한 줄로 검증됩니다.
+- `JNU_DFXISP_FPGA`는 2026-08-06 시점의 `dfxisp` 내용에서 FPGA 실험에 필요한 부분만 뽑은 것입니다. 이후 바뀐 설계(예: BLC 값 변경)는 이 저장소가 가장 최신입니다.
+
 ## 어디부터 읽을까요?
 
 | 이런 분은 | 여기를 보세요 |
@@ -80,6 +94,8 @@ make report        # 검증 결과를 reports/latest.md 에 정리
 ## 참고 링크
 
 - 코드 저장소: <https://github.com/haengmini/dfxisp>
+- ISP 단독 실험: <https://github.com/haengmini/JNU_DFXISP_ISP>
+- 선행 저장소: [`JNU_Lab_Petalinux`](https://github.com/haengmini/JNU_Lab_Petalinux), [`JNU_DFXISP_FPGA`](https://github.com/haengmini/JNU_DFXISP_FPGA), [`JNU_DFXISP_AI`](https://github.com/haengmini/JNU_DFXISP_AI)
 
 ---
 
