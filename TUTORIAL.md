@@ -89,7 +89,7 @@ cd dfxisp_work
 python dfxisp/tutorial/isp_detector_demo.py --save out
 ```
 
-스크립트는 `JNU_DFXISP_FPGA`의 실제 RAW 샘플 6장에 대해 판단기가 고른 모드를 출력하고, `default_ISP`와 `lowlight_ISP`가 만든 영상에서 `JNU_DFXISP_AI`의 YOLOv8n으로 검출한 뒤 정답 라벨과 겹침(IoU) 0.5 기준으로 맞춘 결과를 보여 줍니다. `--save out`을 주면 ISP 출력 영상이 `out/`에 저장됩니다. CPU에서 수 분이 걸립니다.
+스크립트는 `JNU_DFXISP_FPGA`의 실제 RAW 샘플 6장에 대해 판단기가 고른 모드를 출력하고, `default_ISP`와 `lowlight_ISP`가 만든 영상에서 `JNU_DFXISP_AI`의 YOLOv8n으로 검출한 뒤 정답 라벨과 겹침(IoU) 0.5 기준으로 맞춘 결과를 보여 줍니다. `--save out`을 주면 ISP 출력 영상이 `out/`에 저장됩니다. 이 서버의 CPU에서는 약 25초가 걸렸습니다.
 
 이 서버에서 실행한 결과는 다음과 같았습니다. 야간 샘플 3장은 판단기가 모두 `lowlight`를 골랐고, 주간 샘플 3장 중 1장(`2014_000001`)도 `lowlight`로 골라 오판정했습니다. 이 프레임의 어두운 픽셀 비율이 0.630으로 기준 0.62를 아주 조금 넘었기 때문이며, FPGA 저장소 `frames_meta.csv`의 값(0.62988)과 같습니다. 합계는 정답 50개에 대해 `default_ISP`가 31개, `lowlight_ISP`가 34개를 맞췄습니다(재현율 0.62와 0.68, 정밀도 0.82와 0.92).
 
