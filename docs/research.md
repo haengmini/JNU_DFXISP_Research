@@ -11,7 +11,13 @@ ZCU104에서 200개의 서로 다른 RAW12 입력을 네 순서로 총 600회 �
 
 ## 실험 패키지
 
-SD 이미지, 부분 비트스트림, DPU `.xmodel`, RAW 데이터는 검증된 실험 보관본으로 준비합니다. 이 브랜치에 공개 다운로드 링크가 아직 없습니다. 모델과 데이터의 재배포 조건을 확인한 뒤 같은 버전의 패키지에 대한 다운로드 링크와 체크섬을 릴리스에 연결할 수 있습니다.
+SD 이미지, 부분 비트스트림, DPU `.xmodel`, RAW 데이터는 검증된 실험 보관본으로 준비합니다. 이 버전은 소스 프리뷰입니다. 실험용 바이너리와 RAW 샘플의 공개 다운로드는 각 파일의 재배포 조건을 확인한 뒤 제공할 수 있습니다.
+
+| 구성 | 공식 출처와 확인 항목 |
+|---|---|
+| PC용 YOLOv8n | [Ultralytics 공식 가중치](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt) · [라이선스](https://www.ultralytics.com/license). 프로젝트에서 학습·양자화한 DPU 모델의 배포는 해당 모델과 대응 소스 조건을 확인합니다. |
+| RAW 이미지와 라벨 | [RAW-NOD](https://github.com/igor-morawski/RAW-NOD) · [PASCALRAW](https://purl.stanford.edu/hq050zr7488). 원본 다운로드의 조건과 파생 이미지·라벨 재배포 범위를 확인합니다. |
+| ZCU104 부팅 이미지·부분 비트스트림 | [AMD ZCU104 BSP 배포처](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/embedded-software.html) · [PetaLinux 2024.1 소스·라이선스 묶기](https://docs.amd.com/r/2024.1-English/ug1144-petalinux-tools-reference-guide/Packaging-Sources-and-Licenses). 실제 이미지에 포함된 구성 요소별 조건을 확인합니다. |
 
 보관본이 있는 환경에서는 저장소 루트에서 다음을 실행합니다.
 

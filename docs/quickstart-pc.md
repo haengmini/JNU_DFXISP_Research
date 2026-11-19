@@ -16,9 +16,10 @@ python examples/pc_demo.py --out out
 ```bash
 python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install ultralytics==8.4.174
-python examples/pc_demo.py --image /path/to/photo.jpg --yolo-weights /path/to/yolov8n.pt --out out
+curl -fL -o yolov8n.pt https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
+python examples/pc_demo.py --image /path/to/photo.jpg --yolo-weights yolov8n.pt --out out
 ```
 
-`out/detections.jpg`가 생성됩니다. RGB에서 근사 생성한 Bayer를 사용하며, 인식 성능 평가는 [실측 결과](research.md)를 참고하세요.
+`out/detections.jpg`가 생성됩니다. 이 가중치는 Ultralytics가 배포한 PC 예제 모델입니다. DPU용 실험 모델은 [연구 재현](research.md)에서 확인하세요. [Ultralytics 라이선스 안내](https://www.ultralytics.com/license)
 
 다음은 [ZCU104에서 실행](quickstart-zcu104.md) 또는 [ISP·HLS 정합 테스트](development.md)입니다.
