@@ -1,5 +1,0 @@
-pipeline,dataset,arm,mAP_50_95,mAP_50,model,n
-ver1,COCO,none,0.3276,0.4707,yolov8n.pt,80
-ver1,COCO,normal,0.2772,0.4047,yolov8n.pt,80
-ver1,COCO,lowlight,0.2857,0.4040,yolov8n.pt,80
-ver1,COCO,adaptive,0.2795,0.4068,yolov8n.pt,80

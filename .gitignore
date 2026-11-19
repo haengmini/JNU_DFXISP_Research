@@ -30,10 +30,16 @@ isppipeline/sw/sim/checker/_cache/
 *.ckpt*
 *.tflite
 *.onnx
+*.xmodel
+*.bit
+*.dcp
+*.xsa
 *.tar.gz
 model/cache/
 
 # Python cache
+/.venv/
+/out/
 __pycache__/
 *.py[cod]
 *.pyc

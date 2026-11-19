@@ -1,6 +1,0 @@
-
-Family       : zynquplus
-Device       : xczu7ev
-Package      : -ffvc1156
-Speed Grade  : -2-e
-Clock Period : 4

@@ -1,4 +1,0 @@
-read_verilog -sv "/home/mini/workspace/dfxisp/isppipeline/hls/figure/bambu/default_isp.v"
-hierarchy -check -top _default_isp
-proc; opt; memory; opt
-write_json "/home/mini/workspace/dfxisp/isppipeline/hls/figure/internal/core/hierarchy.json"

@@ -2,7 +2,7 @@
 set part xczu7ev-ffvc1156-2-e
 set work_root [expr {[info exists ::env(DFX_WORK_ROOT)] ? $::env(DFX_WORK_ROOT) : "/tmp/hls_dfxisp/dfx"}]
 set repo_root [file normalize [file join [file dirname [info script]] ../../../..]]
-set flat_root /tmp/hls_dfxisp/dfxisp_accel
+set flat_root [expr {[info exists ::env(DFX_HLS_ROOT)] ? $::env(DFX_HLS_ROOT) : "/tmp/hls_dfxisp/dfxisp_accel"}]
 set normal_rtl [file join $flat_root hls_rm_normal_tone_top solution1 impl ip hdl verilog]
 set lowlight_rtl [file join $flat_root hls_rm_low_light_tone_top solution1 impl ip hdl verilog]
 file mkdir $work_root
