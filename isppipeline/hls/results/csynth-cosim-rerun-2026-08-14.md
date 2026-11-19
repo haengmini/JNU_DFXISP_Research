@@ -18,11 +18,11 @@ cosim_design` 순서로 다시 실행했다. **C simulation, C synthesis, RTL 2/
 
 | 관문 | 결과 | 근거 |
 |---|---|---|
-| C simulation | PASS | `SIM 211-1 CSim done with 0 errors` |
-| C synthesis | PASS | csynth report 생성, 5 ns target 충족 |
-| Verilog RTL simulation | PASS | 2/2 transaction, `$finish` 정상 호출 |
-| C TB post-check | PASS | `COSIM 212-1000` |
-| 최종 co-sim status | **Pass** | `dfxisp_accel_cosim.rpt` |
+| C 시뮬레이션 | PASS | `SIM 211-1 CSim done with 0 errors` |
+| C 합성 | PASS | csynth report 생성, 5 ns target 충족 |
+| Verilog RTL 시뮬레이션 | PASS | 2/2 transaction, `$finish` 정상 호출 |
+| C TB 사후 검사(post-check) | PASS | `COSIM 212-1000` |
+| 최종 co-sim 상태 | **Pass** | `dfxisp_accel_cosim.rpt` |
 
 ![검증 체인과 RTL cycle](cosim-pass-summary-2026-08-14.png)
 
@@ -31,7 +31,7 @@ cosim_design` 순서로 다시 실행했다. **C simulation, C synthesis, RTL 2/
 | 항목 | 값 |
 |---|---|
 | 실행 시각 | 2026-08-14 14:55 KST |
-| OS | Ubuntu 22.04.5 LTS on WSL2 |
+| OS | Ubuntu 22.04.5 LTS (WSL2) |
 | Vitis HLS / XSIM | 2024.1 |
 | FPGA part | `xczu7ev-ffvc1156-2-e` |
 | target clock | 5.000 ns |
@@ -57,7 +57,7 @@ co-sim 판정에는 영향을 주지 않는다.
 
 ### 2.1 타이밍
 
-| target | estimated | margin |
+| 목표 | 추정 | 여유 |
 |---:|---:|---:|
 | 5.000 ns | 3.650 ns | **1.350 ns** |
 

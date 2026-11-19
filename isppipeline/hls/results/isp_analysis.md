@@ -2,7 +2,7 @@
 
 합성 저조도 장면 96x96, seed=11. mAP 가설용 proxy.
 
-| metric | static | reg_only | dfx_bin | dfx_fp |
+| 지표 | static | reg_only | dfx_bin | dfx_fp |
 |---|---|---|---|---|
 | mean_luma | 4.491 | 14.618 | 14.107 | 42.861 |
 | edge_energy | 0.439 | 0.710 | 0.374 | 0.430 |

@@ -141,7 +141,7 @@ RAW 비트 표현(HW 12-bit vs SW 8-bit shift8)뿐이며, 이로 인해 데이�
 
 ## 3. 파이프라인 스테이지 사양
 
-### 3.1 ① Scene checker / mode decision (static region)
+### 3.1 ① Scene checker / mode 결정 (static region)
 입력 mode ∈ {NORMAL(0), LOW_LIGHT(1), AUTO(2)}.
 
 ```text
@@ -179,7 +179,7 @@ AUTO       -> dark_ratio = count(dark) / (W*H)
   이력: 스케줄러 시뮬레이션(`tools/scheduler_sim.py`) 실측은 narrow 밴드 +
   temporal_N=3 → mismatch 0.015, thrashing 0.
 
-### 3.2 ② Baseline ISP core (shared code path, mode-specific BLC) — ver1
+### 3.2 ② Baseline ISP core (공유 코드 경로, mode별 BLC) — ver1
 **gain/gamma 없음.** 보정을 **12-bit RAW 도메인에서 수행**하고 최종 `>>4`는 tone에서 한다
 (ver1 핵심: precision 보존). WB/CCM은 두 모드가 완전히 같은 함수(`apply_blc_wb12`)를
 공유하지만, **BLC 오프셋은 모드별로 다르다**(2026-07-03, §11.9의 root-cause 결과 반영).

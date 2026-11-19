@@ -130,7 +130,7 @@ MAXI Interface pragma is ignored, because 'depth' is not const integer
 
 | 항목 | 값 |
 |---|---|
-| OS | Ubuntu 22.04.5 LTS on WSL2 |
+| OS | WSL2 상의 Ubuntu 22.04.5 LTS |
 | Vitis HLS | 2024.1, SW build 5069499 |
 | XSIM | 2024.1, SW build 5076996 |
 | FPGA part | `xczu7ev-ffvc1156-2-e` |
@@ -146,7 +146,7 @@ flat temporary directory에 배치해 실행했다. 이 문제는 SIGSEGV와 독
 | 검증 | 결과 |
 |---|---|
 | 전용 TB 일반 g++ 실행 | PASS |
-| Vitis `csim_design` | PASS, 0 errors |
+| Vitis `csim_design` | PASS, 오류 0건 |
 | Vitis `csynth_design` | PASS |
 | XSIM RTL transactions | 2/2 완료 |
 | Vitis C post-check | PASS |
@@ -154,7 +154,7 @@ flat temporary directory에 배치해 실행했다. 이 문제는 SIGSEGV와 독
 
 co-sim report의 cycle 실측:
 
-| latency min/avg/max | interval min/avg/max | total cycles |
+| latency 최소/평균/최대 | interval 최소/평균/최대 | 총 cycle |
 |---:|---:|---:|
 | 346 / 753 / 1160 | 1120 / 1120 / 1120 | 1466 |
 

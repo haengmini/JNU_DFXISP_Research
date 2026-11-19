@@ -139,7 +139,7 @@ gain은 SNR을 바꾸지 못한다(신호·노이즈 동배율). 실익은 (1) �
 양자화 이전에** 적용해야 quantization 손실이 최소다. 저조도+고gain에서 `σ²_quant`가 g배로
 벌어지므로 배치 순서가 중요.
 
-### 4.4 Conditional light denoise — edge-preserving만 (근거: Diamond [21]; [32][33]; [SURVEY] B.2.1)
+### 4.4 조건부 경량 denoise — edge-preserving만 (근거: Diamond [21]; [32][33]; [SURVEY] B.2.1)
 
 노이즈가 인과 사슬의 주범이므로 denoise는 1순위 개입점이나, **과도한 denoise는 CNN이
 의존하는 고주파를 제거하여 성능을 떨어뜨린다**(Diamond 2021 [21]: IQ 기준 "덜 지운" 상태가

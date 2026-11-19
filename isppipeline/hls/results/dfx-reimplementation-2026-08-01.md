@@ -1,8 +1,8 @@
 <!--
 File: isppipeline/hls/results/dfx-reimplementation-2026-08-01.md
 Date: 2026-08-01 KST
-Purpose: Rebuild the fabric-only Vivado DFX artifacts from the BLC=2/2,
-         DARK_RATIO_PCT=62 canonical HLS source.
+Purpose: BLC=2/2, DARK_RATIO_PCT=62인 정본 HLS 소스에서
+         fabric-only Vivado DFX 산출물을 다시 빌드한다.
 -->
 # Vivado DFX 재구현 — 최신 BLC/C1 상수 반영 (2026-08-01)
 

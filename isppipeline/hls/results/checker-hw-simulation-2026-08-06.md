@@ -4,7 +4,7 @@
 
 실제 RAW 200장 HLS CSim은 Python 32-bit bit-exact 모델과 200/200 일치했다. 대표 실제 중앙 crop 4개의 CSim도 4/4 일치했다. HLS co-sim은 합성 및 RTL elaboration까지 성공했으나 xsim snapshot 실행이 현재 샌드박스에서 launcher 예외로 실패해 RTL 결과 일치는 확인하지 못했다. 전체-chain TB 역시 compile/elaborate 뒤 같은 런타임 예외로 이번 세션 PASS를 재확인하지 못했다.
 
-## (a) elaboration-only / synthesis-known
+## (a) elaboration 전용 / synthesis로 알려진 항목
 
 이번 세션 `csynth_design` 생성 보고서:
 
@@ -36,7 +36,7 @@ CROP_CSIM_BIT_EXACT frames=4 matched=4 mismatched=0 rate=100.00%
 
 ### 실패까지 실제 관찰한 실행
 
-HLS co-sim wrapper:
+HLS co-sim 래퍼:
 
 ```text
 Built simulation snapshot checker_scan

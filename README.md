@@ -135,7 +135,7 @@ DFXISP는 Zynq UltraScale+ ZCU104에서 **static shell(ISP 연산이 없는 AXI/
 
 **증명 순서: SW(golden/mAP)로 필요성·전환을 먼저 확립 → HW(HLS→DFX→보드)로 이식**, HW/보드의 고유 기여는 효율이다. CV 성능 비교 arm은 `**normal`/`lowlight`/`adaptive`** 세 가지이며, 색보정을 거치지 않는 `none`(무처리)은 배포 가능한 ISP 출력이 아니므로 **비교에서 제외**한다.
 
-## Active architecture
+## 현재 아키텍처
 
 ```text
 Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RAW proxy)
@@ -157,7 +157,7 @@ Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RA
 5. **RM_LOW_LIGHT의 저조도 특화 요소는 `2x2 binning-demosaic + 완화 BLC + gain 2.0x`다.** 이득 귀속(기대 vs 실측)은 `results/lowlight-module-techniques-2026-07-10.md` — 주효인은 완화 BLC, binning은 real-RAW에서 조건부, 별도 톤 LUT는 기각.
 6. DFX 실증 전에는 C-Sim/Python golden으로 산술 정합을 먼저 고정한다.
 
-## Current status (2026-08-04)
+## 현재 상태 (2026-08-04)
 
 - **SW 트랙 (Stage 0~3): 절차 완료, real-RAW 기준으로 동결** — golden/baseline core, checker(+principled-v3 SOTA 후속), tone RM 산술+이득귀속, mAP 평가. **Stage 3 "정확도 재검증 허브"**가 2026-07-20에 한 바퀴 완주했다 — 정본 데이터셋(LOD=SonyNOD/PASCAL=PASCALRAW real-RAW, Shuffle_split 642장) 교차검증 완료, 그 실측 근거로 **BLC 재보정(16/8→2/2) 배포**. 정성적 결론(저조도 모듈이 dark 조건에서 normal 상회)은 견고하게 재확인됨.
 - **Checker: SOTA 강화 4개 관문 전부 완료(2026-07-20)** — C0(dark50&gt;0.80)→**C1(dark16&gt;0.62) 정식 배포**, 오라클 라벨 재정의로 잔존오차의 89.6%가 라벨 아티팩트임을 확인해 **C1 재조정 불필요**로 결론. 상세: `isppipeline/hls/results/checker-status-2026-07-10.md` §4.
@@ -167,13 +167,13 @@ Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RA
 - **Stage 6 (보드 실장 + DPU end-to-end): 미착수** — 실물 ZCU104 필요, **보드 없이 할 수 있는 절차 중 유일하게 남은 것**. 목표 2의 효율(전력) 실증이 여기 걸림.
 - 실제 진행은 선형이 아니라 **나선형**(Stage 5까지 올라갔다 SW Stage 3으로 되돌아오는 되먹임 반복) — 상세는 `ROADMAP.md`.
 
-## Next direction
+## 다음 방향
 
 **즉시:** (1) YOLOv8s 교차 모델 검증 결과 회수·정리(노트북 RTX 5060에 인수인계, 진행 중), (2) SSDLite 교차검증(글루 코드 필요). 둘 다 이미 배포된 결정을 막지 않으며 논문 일반화 주장 보강용이다. 그 다음은 **Stage 6(보드) 착수** — checker→PR 트리거 체인은 fabric RTL로 구현·시뮬 검증됐고(2026-08-06, `checker_hysteresis.v` + xsim end-to-end PASS), 남은 선결 과제는 실배선(`hyst_flags` 포트, `drain_ready`↔RM `ap_idle`)과 ICAPE3/STARTUPE3 인스턴스화다 — 이것이 유일한 진짜 blocking item이다.
 
 **보류 중인 리팩토링 방향:** `STRATEGY.md`가 제안한 **Vitis Vision Library 기준 baseline + DFXISP 확장 모듈** 구조(Vitis Base를 고정하고 Check/Dark/DFX Ctrl을 확장)는 2026-07-03에 제안됐으나 **아직 착수되지 않았다** — checker/BLC real-RAW 재보정 트랙이 우선됐다. 착수 여부·시점은 미결정.
 
-## Active documents
+## 현행 문서
 
 - `README.md` — 프로젝트 한 페이지 요약 (이 문서)
 - [`archive/dfxisp-v2-renewal-2026-08-07/RESEARCH.md`](archive/dfxisp-v2-renewal-2026-08-07/RESEARCH.md) — (보관됨) 연구 정본: 배경, 아키텍처, RM 명세, 실험/검증 계획
@@ -185,7 +185,7 @@ Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RA
 
 이전 문서들은 `archive/docs-reorg-2026-07-01/` 에 보존되어 있다 (`archive/README.md` 참조).
 
-## Repository layout
+## 저장소 구조
 
 ```text
 README.md / RESEARCH.md / SPEC.md / ROADMAP.md / STRATEGY.md   정본 문서 5종
@@ -204,7 +204,7 @@ hw/                         HW 구현 단계(laptop-linux, Vivado/HLS 프로젝�
                             hw/.gitignore로 제외 -- 소스.프로젝트 파일.설계 문서만 추적.
 ```
 
-## Verification status
+## 검증 상태
 
 ```text
 cd isppipeline/hls
@@ -214,8 +214,8 @@ make report        # reports/latest.md 갱신
 
 `reports/latest.md` 기준: golden PASS, C-sim PASS, 아키텍처 gate 6종 PASS — 그중 "shared baseline core"는 **하드웨어 공유가 아니라 두 RM의 BLC/WB 소스 함수가 bit-exact로 일치하는지 보는 산술 회귀 게이트**다(실제 RP 경계는 `SPEC.md` §7 참고). 나머지: RM 2종 존재 / 상호배타 선택 / gain·gamma 중복없음 / 형상정책.
 
-## Related locations
+## 관련 위치
 
-- GitHub (code source of truth): [https://github.com/haengmini/dfxisp](https://github.com/haengmini/dfxisp)
+- GitHub (코드의 단일 출처): [https://github.com/haengmini/dfxisp](https://github.com/haengmini/dfxisp)
 - Google Drive 백업: `내 드라이브/Agent OS/06-production/DFXISP/` (dataset zip, 모델 weights, 다이어그램, lit-reviews 포함)
 

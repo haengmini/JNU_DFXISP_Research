@@ -1,31 +1,31 @@
-# DFX bring-up workspace
+# DFX bring-up 작업 공간
 
-This directory starts the real `NormalISP <-> LowlightISP` Dynamic Function eXchange integration on ZCU104.
+이 디렉터리는 ZCU104에서 실제 `NormalISP <-> LowlightISP` Dynamic Function eXchange 통합을 시작하는 곳이다.
 
 ## Scope
 
-The first milestone deliberately follows the verified calculator-demo sequence before autonomous checker triggering:
+첫 번째 마일스톤은 checker 자율 트리거에 앞서, 검증된 calculator 데모 순서를 일부러 그대로 따른다.
 
-1. Prove that both ISP HLS IPs expose an identical RP boundary and AXI-Lite register contract.
-2. Build one static shell with a single reconfigurable partition.
-3. Implement `NormalISP` and `LowlightISP` as mutually exclusive RMs.
-4. Run `pr_verify` and emit one full plus two partial bitstreams.
-5. Only after the software-triggered swap is proven, add `checker_scan -> checker_hysteresis -> dfxc_trigger_adapter -> AMD DFX Controller`.
+1. 두 ISP HLS IP가 동일한 RP 경계와 AXI-Lite 레지스터 계약을 노출함을 증명한다.
+2. reconfigurable partition이 하나인 static shell을 하나 만든다.
+3. `NormalISP`와 `LowlightISP`를 서로 배타적인 RM으로 구현한다.
+4. `pr_verify`를 실행하고 full bitstream 하나와 partial bitstream 둘을 만든다.
+5. 소프트웨어 트리거 swap이 증명된 뒤에만 `checker_scan -> checker_hysteresis -> dfxc_trigger_adapter -> AMD DFX Controller`를 추가한다.
 
-This avoids mixing RP-boundary failures with checker/trigger failures.
+이렇게 하면 RP 경계 실패와 checker/트리거 실패가 뒤섞이지 않는다.
 
-## Current kickoff artifacts
+## 현재 시작 산출물
 
-- `scripts/preflight.py`: validates source/IP prerequisites and emits `build/preflight.json`.
-- `scripts/gen_dfx_controller.tcl`: generates the AMD DFX Controller IP contract with two hardware triggers.
-- `constraints/dfx_pblock.xdc`: project-sized RP pblock from the measured Stage-5 floorplan.
-- `rtl/`: verified static-trigger-chain RTL copied from `isppipeline/hls/checker/ip_repo/src/`.
+- `scripts/preflight.py`: 소스/IP 선행 조건을 검증하고 `build/preflight.json`을 만든다.
+- `scripts/gen_dfx_controller.tcl`: 하드웨어 트리거 두 개를 가진 AMD DFX Controller IP 계약을 생성한다.
+- `constraints/dfx_pblock.xdc`: 실측한 Stage-5 floorplan에서 가져온, 프로젝트 크기에 맞춘 RP pblock이다.
+- `rtl/`: 검증된 static 트리거 체인 RTL이며 `isppipeline/hls/checker/ip_repo/src/`에서 복사했다.
 
-## Phase-1 implementation
+## Phase-1 구현
 
-`build_phase1.tcl` reuses the verified NormalISP ZCU104 shell and makes the **complete generated HLS IP wrapper** the RP. The inner HLS `inst` must not be used as the RP boundary: synthesis exposes implementation-specific optimized pins there and Lowlight insertion fails with a port mismatch. Keeping the wrapper inside the RP leaves PS, DDR SmartConnect, AXI-Lite adapters, clock and reset in static logic and gives both RMs the stable AXI boundary.
+`build_phase1.tcl` 는 검증된 NormalISP ZCU104 shell을 재사용하고, **생성된 HLS IP wrapper 전체**를 RP로 삼는다. 내부 HLS `inst`를 RP 경계로 쓰면 안 된다. 합성이 그 위치에 구현에 따라 달라지는 최적화된 핀을 노출하기 때문에, Lowlight를 넣을 때 포트 불일치로 실패한다. wrapper를 RP 안에 두면 PS, DDR SmartConnect, AXI-Lite adapter, clock, reset은 static logic에 남고, 두 RM 모두 안정적인 AXI 경계를 갖게 된다.
 
-The non-project DCP flow explicitly recreates the PS `pl_clk0` constraint as 100 MHz. Without this, implementation and bitstream generation can succeed while `report_timing_summary` incorrectly reports `WNS=NA`.
+non-project DCP flow에서는 PS `pl_clk0` 제약을 100 MHz로 명시적으로 다시 만든다. 이렇게 하지 않으면 implementation과 bitstream 생성은 성공하는데도 `report_timing_summary`가 `WNS=NA`로 잘못 보고할 수 있다.
 
 ```bash
 cd ~/Desktop/dfxisp/hw/DFX
@@ -36,8 +36,8 @@ python3 scripts/preflight.py
   -source scripts/write_phase1_bitstreams.tcl -tclargs ~/Desktop/dfxisp
 ```
 
-Generated Vivado artifacts stay under `build/` and are ignored by `hw/.gitignore`.
+생성된 Vivado 산출물은 `build/` 아래에 두며 `hw/.gitignore`에서 무시된다.
 
-## Decision held for later
+## 나중으로 미룬 결정
 
-Who re-asserts `ap_start` immediately after an RM swap remains intentionally unresolved. It does not block Phase 1 software-triggered RP/RM compatibility proof.
+RM swap 직후에 누가 `ap_start`를 다시 assert할지는 의도적으로 정하지 않은 채 남겨 두었다. 이 결정은 Phase 1의 소프트웨어 트리거 RP/RM 호환성 증명을 막지 않는다.

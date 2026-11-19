@@ -1,6 +1,6 @@
 # NormalISP + DPU(Vitis-AI) 통합 워크플로우 계획 — ZCU104, Vivado 플로우
 
-## Context
+## 배경
 
 지금까지 두 개의 독립 브링업이 끝나 있다.
 

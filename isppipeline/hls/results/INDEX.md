@@ -18,7 +18,7 @@ superseded 중간 산출물은 `archive/`로 이동한다(맨 아래 "아카이�
 
 | 파일 | 날짜 | 상태 |
 |---|---|---|
-| `archive/experiment-plan-2026-07-01.md` | 07-01 | superseded → `experiment-stages-2026-07-02.md` |
+| `archive/experiment-plan-2026-07-01.md` | 07-01 | 대체됨 → `experiment-stages-2026-07-02.md` |
 | `experiment-stages-2026-07-02.md` | 07-02 | **정본** Stage 0~6 계획 |
 | `improvement-strategy-2026-07-03.md` | 07-03 | **정본** 개선 전략 |
 
@@ -162,7 +162,7 @@ G4 (07-03, BLC 완화 최종, top level 유지): map_ver1_coco_yolov8n_blcfix.cs
 |---|---|
 | `principled-v3-refinement-2026-07-05.md` | **정본** 재검토·Codex·세분화 종합 (자체 5갭 + Codex 7findings 반영) |
 | `checker_fine_2026-07-05.csv` | dark8~32 미세 sweep + 정직한 5-fold/nested CV |
-| `map_rmfine_{coco,exdark}_yolov8n_2026-07-05.csv` | 2×3 resolution×tone factorial (n=150) |
+| `map_rmfine_{coco,exdark}_yolov8n_2026-07-05.csv` | 2×3 해상도×tone 요인(factorial) 실험 (n=150) |
 | `map_rmfine575_{coco,exdark}_yolov8{n,s}_2026-07-05.csv` | 결정 셀 전수 + cross-detector |
 | `map_rmfine_deployexact_{coco,exdark}_yolov8n_2026-07-05.csv` | bit-exact 배포 톤(floor LUT) 확인 |
 

@@ -125,7 +125,7 @@ denoise OFF의 mAP@50 `0.3710`은 v1을 포함한 측정 전 구성 중 최고�
 
 ## 6. 검증과 배포 불변 확인
 
-- `make lowlight-isp-verify`: PASS — golden 163 pixels, C-sim smoke tests
-- `make verify-new-arms`: PASS — 40 trials, 13,770 channel samples bit-exact
+- `make lowlight-isp-verify`: PASS — golden 163 pixel, C-sim smoke 테스트
+- `make verify-new-arms`: PASS — 40회 시행, 13,770 채널 샘플 bit-exact
 - `rm_lowlight_isp_top`: `LOWLIGHT_ISP_DENOISE_OFF` 유지
 

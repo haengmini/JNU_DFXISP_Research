@@ -129,7 +129,7 @@ v2 일반 arm(12,659) 대비 **67% 작다**. csynth 기준이며 post-route는 �
 같은 렌더 결과를 **구조가 다른 검출기 계열**로 재채점했다. 렌더는 재실행하지
 않았으므로 검출기 외의 모든 조건이 동일하다.
 도구: `tools/eval_map_newrm_ssd.py` (torchvision
-`ssdlite320_mobilenet_v3_large`, COCO-pretrained, CPU).
+`ssdlite320_mobilenet_v3_large`, COCO 사전학습, CPU).
 
 | stage ⑤ | YOLOv8n @[.5:.95] / @50 | SSDLite @[.5:.95] / @50 |
 |---|---:|---:|
@@ -175,7 +175,7 @@ denoise 단계와 그것을 먹이던 3행 슬라이딩 버퍼를 코드에서 �
 | DSP | 20 | 20 | **14** |
 | FF | 7,555 | 5,483 | **4,417** |
 | LUT | 12,826 | 8,115 | **6,939** |
-| Est. period | 3.650 ns | 3.650 ns | **3.650 ns** |
+| 추정 period | 3.650 ns | 3.650 ns | **3.650 ns** |
 
 **예측했던 BRAM 회수가 실제로 일어났다**(11 → 5, −55%). 이전 문서가
 "BRAM이 11로 불변인 이유는 행 버퍼가 아직 할당된 채이기 때문"이라고
@@ -188,7 +188,7 @@ denoise 단계와 그것을 먹이던 3행 슬라이딩 버퍼를 코드에서 �
 - v2 일반(`rm_default_isp_top`, LUT 12,659) 대비 **45% 작다**
 
 검증: `make lowlight-isp-verify` PASS(golden 147 pixels + C-sim smoke),
-`make verify-new-arms` PASS(40 trials / 15,966 samples).
+`make verify-new-arms` PASS(40회 시행 / 15,966 샘플).
 
 ## 9. 참고
 

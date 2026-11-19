@@ -26,9 +26,9 @@ Sources: internal_edge_smoke.py(구 버전 docstring, 격차를 최초 명시),
 발견했지만 **의도적으로 수정하지 않고** `internal_edge_smoke.py`의
 docstring에만 다음과 같이 기록해둔 격차였다:
 
-> "the proxy files use single-nearest-tap for cross-color positions ... a
-> separate, larger fidelity gap the 2026-07-08 review did not previously
-> catch and is out of scope for this boundary fix."
+> "proxy 파일들은 교차색 위치에 단일 최근접 tap을 사용한다 ... 2026-07-08
+> 리뷰가 이전에 잡아내지 못한, 별도의 더 큰 충실도 격차이며 이 경계 수정의
+> 범위 밖이다."
 
 ## 2. 검토 — 실재하는가, 고칠 정당성이 있는가
 

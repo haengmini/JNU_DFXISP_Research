@@ -6,7 +6,7 @@
 
 DFXISP의 제안 저조도(low-light) 모듈 v2. `NormalISP`와 **보정 백본(Bayer-domain BLC, gain, CCM)을 공유**하고, 딱 저조도 특화 요소만 다르다:
 
-- **same-colour 2×2 binning**
+- **동일 색상(same-colour) 2×2 binning**
 - **2.0× 노출 게인**
 - **H/2 × W/2 출력 형상** (Policy A)
 
@@ -266,9 +266,9 @@ vitis-run --mode hls --csim \
 | 오프셋 | 레지스터 | 설명 |
 |---|---|---|
 | `0x00` | `AP_CTRL` | bit0 `ap_start` / bit1 `ap_done` / bit2 `ap_idle` / bit3 `ap_ready` / bit7 `auto_restart` / bit9 `interrupt` |
-| `0x04` | `GIE` | Global Interrupt Enable |
-| `0x08` | `IER` | IP Interrupt Enable |
-| `0x0c` | `ISR` | IP Interrupt Status |
+| `0x04` | `GIE` | 전역 인터럽트 허용(Global Interrupt Enable) |
+| `0x08` | `IER` | IP 인터럽트 허용(IP Interrupt Enable) |
+| `0x0c` | `ISR` | IP 인터럽트 상태(IP Interrupt Status) |
 | `0x10` / `0x14` | `raw_bayer` 하위32 / 상위32 | m_axi 포인터 물리주소 |
 | `0x1c` / `0x20` | `rgb_out` 하위32 / 상위32 | m_axi 포인터 물리주소 |
 | `0x28` | `width` | 입력 스칼라 |

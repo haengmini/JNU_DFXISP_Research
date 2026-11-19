@@ -29,7 +29,7 @@ Downstream consumer: YOLOv8n / SSD-MobileNetV1 object detector (human viewer 아
 |---|---|---|---|
 | Photon shot noise | Poisson, var = μ (electron 수) | 신호에 비례 | 물리적 하한. SNR = √N_e |
 | Read noise | 근사 Gaussian, 신호 무관 | 없음 | ADC/amp 기원. 극저조도에서 지배 |
-| Dark current shot noise | Poisson (dark electrons) | 노출시간·온도 비례 | 장노출/고온에서 부각 |
+| 암전류 shot noise | Poisson (dark electrons) | 노출시간·온도 비례 | 장노출/고온에서 부각 |
 | DSNU (Dark Signal Non-Uniformity) | 고정 패턴 (offset) | 없음 | 픽셀별 offset 편차. BLC/보정 대상 |
 | PRNU (Photo-Response Non-Uniformity) | 고정 패턴 (gain) | 신호에 비례 | 밝은 영역에서 부각, low-light에선 부차적 |
 | Quantization noise | uniform, Δ²/12 | 없음 | 저신호 + 고gain 후 상대적으로 커짐 |

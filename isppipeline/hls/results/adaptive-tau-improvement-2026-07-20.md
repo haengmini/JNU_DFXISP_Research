@@ -64,11 +64,11 @@ threshold mismatch 0건이었다. 따라서 C1 FT 41.82%와 Sony recall 96.26%�
 
 ### 전체 baseline 및 변형
 
-| variant (fixed cutoff) | recall | FT | Youden J | holdout recall | holdout FT | holdout J |
+| 변형 (고정 cutoff) | recall | FT | Youden J | holdout recall | holdout FT | holdout J |
 |---|---:|---:|---:|---:|---:|---:|
 | C0: dark50 > 0.80 | 99.07% | 92.91% | 0.0616 | 99.11% | 91.70% | 0.0740 |
 | C1: dark16 > 0.62 | 96.26% | 41.82% | 0.5444 | 98.21% | 41.48% | 0.5674 |
-| current adaptive > 0.62 | 98.75% | 38.39% | 0.6036 | 99.11% | 38.69% | 0.6042 |
+| 현재 adaptive > 0.62 | 98.75% | 38.39% | 0.6036 | 99.11% | 38.69% | 0.6042 |
 | tau floor-only > 0.62 | 98.44% | **37.54%** | **0.6090** | 99.11% | **37.86%** | **0.6125** |
 | r cap 1 > 0.62 | 98.75% | 38.30% | 0.6046 | 99.11% | 38.69% | 0.6042 |
 

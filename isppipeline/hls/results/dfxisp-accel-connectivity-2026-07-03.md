@@ -46,15 +46,15 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
   `dark_count*100 > threshold*(W*H)` 정수비교가 RTL에 그대로 나타난 것.
 - **`gmem0_m_axi`(읽기)**는 `PIPE151`/`run_normal`/`run_low_light` 셋이 공유
   (`gmem0_ARREADY`/`RDATA`/`RVALID`/`RFIFONUM` 3-way shared) — 셋 다 raw_bayer를
-  읽어야 하므로 하나의 AXI read 채널을 나눠 쓴다.
+  읽어야 하므로 하나의 AXI 읽기 채널을 나눠 쓴다.
 - **`gmem1_m_axi`(쓰기)**는 `run_normal`/`run_low_light`만 공유 — 이 둘은 상호배타적으로
-  하나만 ap_start되므로(RESEARCH §2 mutual exclusivity) 실제 충돌은 없음.
+  하나만 ap_start되므로(RESEARCH §2 상호배타성) 실제 충돌은 없음.
 
 ---
 
-## PIPE151(checker/dark-scan) (57 ports)
+## PIPE151(checker/dark-scan) (57개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `ap_clk` | `ap_clk` |
 | `ap_rst` | `ap_rst_n_inv` |
@@ -63,7 +63,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `ap_idle` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_ap_idle` |
 | `ap_ready` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_ap_ready` |
 | `m_axi_gmem0_AWVALID` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWVALID` |
-| `m_axi_gmem0_AWREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_AWREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_AWADDR` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWADDR` |
 | `m_axi_gmem0_AWID` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWID` |
 | `m_axi_gmem0_AWLEN` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWLEN` |
@@ -76,7 +76,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_AWREGION` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWREGION` |
 | `m_axi_gmem0_AWUSER` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_AWUSER` |
 | `m_axi_gmem0_WVALID` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_WVALID` |
-| `m_axi_gmem0_WREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_WREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_WDATA` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_WDATA` |
 | `m_axi_gmem0_WSTRB` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_WSTRB` |
 | `m_axi_gmem0_WLAST` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_WLAST` |
@@ -98,25 +98,25 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_RVALID` | `gmem0_RVALID` |
 | `m_axi_gmem0_RREADY` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_RREADY` |
 | `m_axi_gmem0_RDATA` | `gmem0_RDATA` |
-| `m_axi_gmem0_RLAST` | `1'b0` *(tied-off)* |
-| `m_axi_gmem0_RID` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_RLAST` | `1'b0` *(상수 tie-off)* |
+| `m_axi_gmem0_RID` | `1'd0` *(상수 tie-off)* |
 | `m_axi_gmem0_RFIFONUM` | `gmem0_RFIFONUM` |
-| `m_axi_gmem0_RUSER` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_RRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BVALID` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_RUSER` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_RRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BVALID` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_BREADY` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_m_axi_gmem0_BREADY` |
-| `m_axi_gmem0_BRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_BUSER` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_BRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BUSER` | `1'd0` *(상수 tie-off)* |
 | `n` | `n_reg_486` |
 | `sext_ln151` | `trunc_ln1_reg_504` |
 | `dark_pixel_threshold` | `dark_pixel_threshold_read_reg_430` |
 | `dark_out` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_dark_out` |
 | `dark_out_ap_vld` | `grp_dfxisp_accel_Pipeline_VITIS_LOOP_151_1_fu_245_dark_out_ap_vld` |
 
-## run_normal (102 ports)
+## run_normal (102개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `ap_clk` | `ap_clk` |
 | `ap_rst` | `ap_rst_n_inv` |
@@ -125,7 +125,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `ap_idle` | `grp_p_anonymous_namespace_run_normal_fu_255_ap_idle` |
 | `ap_ready` | `grp_p_anonymous_namespace_run_normal_fu_255_ap_ready` |
 | `m_axi_gmem0_AWVALID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWVALID` |
-| `m_axi_gmem0_AWREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_AWREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_AWADDR` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWADDR` |
 | `m_axi_gmem0_AWID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWID` |
 | `m_axi_gmem0_AWLEN` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWLEN` |
@@ -138,7 +138,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_AWREGION` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWREGION` |
 | `m_axi_gmem0_AWUSER` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_AWUSER` |
 | `m_axi_gmem0_WVALID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_WVALID` |
-| `m_axi_gmem0_WREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_WREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_WDATA` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_WDATA` |
 | `m_axi_gmem0_WSTRB` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_WSTRB` |
 | `m_axi_gmem0_WLAST` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_WLAST` |
@@ -160,16 +160,16 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_RVALID` | `gmem0_RVALID` |
 | `m_axi_gmem0_RREADY` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_RREADY` |
 | `m_axi_gmem0_RDATA` | `gmem0_RDATA` |
-| `m_axi_gmem0_RLAST` | `1'b0` *(tied-off)* |
-| `m_axi_gmem0_RID` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_RLAST` | `1'b0` *(상수 tie-off)* |
+| `m_axi_gmem0_RID` | `1'd0` *(상수 tie-off)* |
 | `m_axi_gmem0_RFIFONUM` | `gmem0_RFIFONUM` |
-| `m_axi_gmem0_RUSER` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_RRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BVALID` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_RUSER` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_RRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BVALID` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_BREADY` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem0_BREADY` |
-| `m_axi_gmem0_BRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_BUSER` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_BRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BUSER` | `1'd0` *(상수 tie-off)* |
 | `raw` | `raw_bayer_read_reg_457` |
 | `m_axi_gmem1_AWVALID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_AWVALID` |
 | `m_axi_gmem1_AWREADY` | `gmem1_AWREADY` |
@@ -192,7 +192,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem1_WID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_WID` |
 | `m_axi_gmem1_WUSER` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_WUSER` |
 | `m_axi_gmem1_ARVALID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARVALID` |
-| `m_axi_gmem1_ARREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem1_ARREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem1_ARADDR` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARADDR` |
 | `m_axi_gmem1_ARID` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARID` |
 | `m_axi_gmem1_ARLEN` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARLEN` |
@@ -204,26 +204,26 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem1_ARQOS` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARQOS` |
 | `m_axi_gmem1_ARREGION` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARREGION` |
 | `m_axi_gmem1_ARUSER` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_ARUSER` |
-| `m_axi_gmem1_RVALID` | `1'b0` *(tied-off)* |
+| `m_axi_gmem1_RVALID` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem1_RREADY` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_RREADY` |
-| `m_axi_gmem1_RDATA` | `32'd0` *(tied-off)* |
-| `m_axi_gmem1_RLAST` | `1'b0` *(tied-off)* |
-| `m_axi_gmem1_RID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_RFIFONUM` | `9'd0` *(tied-off)* |
-| `m_axi_gmem1_RUSER` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_RRESP` | `2'd0` *(tied-off)* |
+| `m_axi_gmem1_RDATA` | `32'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RLAST` | `1'b0` *(상수 tie-off)* |
+| `m_axi_gmem1_RID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RFIFONUM` | `9'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RUSER` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RRESP` | `2'd0` *(상수 tie-off)* |
 | `m_axi_gmem1_BVALID` | `gmem1_BVALID` |
 | `m_axi_gmem1_BREADY` | `grp_p_anonymous_namespace_run_normal_fu_255_m_axi_gmem1_BREADY` |
-| `m_axi_gmem1_BRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem1_BID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_BUSER` | `1'd0` *(tied-off)* |
+| `m_axi_gmem1_BRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_BID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_BUSER` | `1'd0` *(상수 tie-off)* |
 | `rgb_out` | `rgb_out_read_reg_451` |
 | `width` | `trunc_ln376_1_reg_476` |
 | `height` | `trunc_ln376_reg_470` |
 
-## run_low_light (104 ports)
+## run_low_light (104개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `ap_clk` | `ap_clk` |
 | `ap_rst` | `ap_rst_n_inv` |
@@ -232,7 +232,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `ap_idle` | `grp_p_anonymous_namespace_run_low_light_fu_269_ap_idle` |
 | `ap_ready` | `grp_p_anonymous_namespace_run_low_light_fu_269_ap_ready` |
 | `m_axi_gmem0_AWVALID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWVALID` |
-| `m_axi_gmem0_AWREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_AWREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_AWADDR` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWADDR` |
 | `m_axi_gmem0_AWID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWID` |
 | `m_axi_gmem0_AWLEN` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWLEN` |
@@ -245,7 +245,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_AWREGION` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWREGION` |
 | `m_axi_gmem0_AWUSER` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_AWUSER` |
 | `m_axi_gmem0_WVALID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_WVALID` |
-| `m_axi_gmem0_WREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_WREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_WDATA` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_WDATA` |
 | `m_axi_gmem0_WSTRB` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_WSTRB` |
 | `m_axi_gmem0_WLAST` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_WLAST` |
@@ -267,16 +267,16 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem0_RVALID` | `gmem0_RVALID` |
 | `m_axi_gmem0_RREADY` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_RREADY` |
 | `m_axi_gmem0_RDATA` | `gmem0_RDATA` |
-| `m_axi_gmem0_RLAST` | `1'b0` *(tied-off)* |
-| `m_axi_gmem0_RID` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_RLAST` | `1'b0` *(상수 tie-off)* |
+| `m_axi_gmem0_RID` | `1'd0` *(상수 tie-off)* |
 | `m_axi_gmem0_RFIFONUM` | `gmem0_RFIFONUM` |
-| `m_axi_gmem0_RUSER` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_RRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BVALID` | `1'b0` *(tied-off)* |
+| `m_axi_gmem0_RUSER` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_RRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BVALID` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem0_BREADY` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem0_BREADY` |
-| `m_axi_gmem0_BRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem0_BID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem0_BUSER` | `1'd0` *(tied-off)* |
+| `m_axi_gmem0_BRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem0_BUSER` | `1'd0` *(상수 tie-off)* |
 | `raw` | `raw_bayer_read_reg_457` |
 | `m_axi_gmem1_AWVALID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_AWVALID` |
 | `m_axi_gmem1_AWREADY` | `gmem1_AWREADY` |
@@ -299,7 +299,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem1_WID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_WID` |
 | `m_axi_gmem1_WUSER` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_WUSER` |
 | `m_axi_gmem1_ARVALID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARVALID` |
-| `m_axi_gmem1_ARREADY` | `1'b0` *(tied-off)* |
+| `m_axi_gmem1_ARREADY` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem1_ARADDR` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARADDR` |
 | `m_axi_gmem1_ARID` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARID` |
 | `m_axi_gmem1_ARLEN` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARLEN` |
@@ -311,28 +311,28 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `m_axi_gmem1_ARQOS` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARQOS` |
 | `m_axi_gmem1_ARREGION` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARREGION` |
 | `m_axi_gmem1_ARUSER` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_ARUSER` |
-| `m_axi_gmem1_RVALID` | `1'b0` *(tied-off)* |
+| `m_axi_gmem1_RVALID` | `1'b0` *(상수 tie-off)* |
 | `m_axi_gmem1_RREADY` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_RREADY` |
-| `m_axi_gmem1_RDATA` | `32'd0` *(tied-off)* |
-| `m_axi_gmem1_RLAST` | `1'b0` *(tied-off)* |
-| `m_axi_gmem1_RID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_RFIFONUM` | `9'd0` *(tied-off)* |
-| `m_axi_gmem1_RUSER` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_RRESP` | `2'd0` *(tied-off)* |
+| `m_axi_gmem1_RDATA` | `32'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RLAST` | `1'b0` *(상수 tie-off)* |
+| `m_axi_gmem1_RID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RFIFONUM` | `9'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RUSER` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_RRESP` | `2'd0` *(상수 tie-off)* |
 | `m_axi_gmem1_BVALID` | `gmem1_BVALID` |
 | `m_axi_gmem1_BREADY` | `grp_p_anonymous_namespace_run_low_light_fu_269_m_axi_gmem1_BREADY` |
-| `m_axi_gmem1_BRESP` | `2'd0` *(tied-off)* |
-| `m_axi_gmem1_BID` | `1'd0` *(tied-off)* |
-| `m_axi_gmem1_BUSER` | `1'd0` *(tied-off)* |
+| `m_axi_gmem1_BRESP` | `2'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_BID` | `1'd0` *(상수 tie-off)* |
+| `m_axi_gmem1_BUSER` | `1'd0` *(상수 tie-off)* |
 | `rgb_out` | `rgb_out_read_reg_451` |
 | `out_width_read` | `trunc_ln376_1_reg_476` |
 | `out_height_read` | `trunc_ln376_reg_470` |
 | `ap_return_0` | `grp_p_anonymous_namespace_run_low_light_fu_269_ap_return_0` |
 | `ap_return_1` | `grp_p_anonymous_namespace_run_low_light_fu_269_ap_return_1` |
 
-## control_s_axi (39 ports)
+## control_s_axi (39개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `AWVALID` | `s_axi_control_AWVALID` |
 | `AWREADY` | `s_axi_control_AWREADY` |
@@ -353,7 +353,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `BRESP` | `s_axi_control_BRESP` |
 | `ACLK` | `ap_clk` |
 | `ARESET` | `ap_rst_n_inv` |
-| `ACLK_EN` | `1'b1` *(tied-off)* |
+| `ACLK_EN` | `1'b1` *(상수 tie-off)* |
 | `raw_bayer` | `raw_bayer` |
 | `rgb_out` | `rgb_out` |
 | `width` | `width` |
@@ -374,9 +374,9 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `ap_done` | `ap_done` |
 | `ap_idle` | `ap_idle` |
 
-## gmem0_m_axi (66 ports)
+## gmem0_m_axi (66개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `AWVALID` | `m_axi_gmem0_AWVALID` |
 | `AWREADY` | `m_axi_gmem0_AWREADY` |
@@ -425,7 +425,7 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `BUSER` | `m_axi_gmem0_BUSER` |
 | `ACLK` | `ap_clk` |
 | `ARESET` | `ap_rst_n_inv` |
-| `ACLK_EN` | `1'b1` *(tied-off)* |
+| `ACLK_EN` | `1'b1` *(상수 tie-off)* |
 | `I_CH0_ARVALID` | `gmem0_ARVALID` |
 | `I_CH0_ARREADY` | `gmem0_ARREADY` |
 | `I_CH0_ARADDR` | `gmem0_ARADDR` |
@@ -434,20 +434,20 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `I_CH0_RREADY` | `gmem0_RREADY` |
 | `I_CH0_RDATA` | `gmem0_RDATA` |
 | `I_CH0_RFIFONUM` | `gmem0_RFIFONUM` |
-| `I_CH0_AWVALID` | `1'b0` *(tied-off)* |
+| `I_CH0_AWVALID` | `1'b0` *(상수 tie-off)* |
 | `I_CH0_AWREADY` | `gmem0_AWREADY` |
-| `I_CH0_AWADDR` | `64'd0` *(tied-off)* |
-| `I_CH0_AWLEN` | `32'd0` *(tied-off)* |
-| `I_CH0_WVALID` | `1'b0` *(tied-off)* |
+| `I_CH0_AWADDR` | `64'd0` *(상수 tie-off)* |
+| `I_CH0_AWLEN` | `32'd0` *(상수 tie-off)* |
+| `I_CH0_WVALID` | `1'b0` *(상수 tie-off)* |
 | `I_CH0_WREADY` | `gmem0_WREADY` |
-| `I_CH0_WDATA` | `16'd0` *(tied-off)* |
-| `I_CH0_WSTRB` | `2'd0` *(tied-off)* |
+| `I_CH0_WDATA` | `16'd0` *(상수 tie-off)* |
+| `I_CH0_WSTRB` | `2'd0` *(상수 tie-off)* |
 | `I_CH0_BVALID` | `gmem0_BVALID` |
-| `I_CH0_BREADY` | `1'b0` *(tied-off)* |
+| `I_CH0_BREADY` | `1'b0` *(상수 tie-off)* |
 
-## gmem1_m_axi (66 ports)
+## gmem1_m_axi (66개 포트)
 
-| port | connected wire/const |
+| 포트 | 연결된 wire/상수 |
 |---|---|
 | `AWVALID` | `m_axi_gmem1_AWVALID` |
 | `AWREADY` | `m_axi_gmem1_AWREADY` |
@@ -496,13 +496,13 @@ Function: dfxisp_accel(unified top)이 직접 instantiate하는 6개 서브모�
 | `BUSER` | `m_axi_gmem1_BUSER` |
 | `ACLK` | `ap_clk` |
 | `ARESET` | `ap_rst_n_inv` |
-| `ACLK_EN` | `1'b1` *(tied-off)* |
-| `I_CH0_ARVALID` | `1'b0` *(tied-off)* |
+| `ACLK_EN` | `1'b1` *(상수 tie-off)* |
+| `I_CH0_ARVALID` | `1'b0` *(상수 tie-off)* |
 | `I_CH0_ARREADY` | `gmem1_ARREADY` |
-| `I_CH0_ARADDR` | `64'd0` *(tied-off)* |
-| `I_CH0_ARLEN` | `32'd0` *(tied-off)* |
+| `I_CH0_ARADDR` | `64'd0` *(상수 tie-off)* |
+| `I_CH0_ARLEN` | `32'd0` *(상수 tie-off)* |
 | `I_CH0_RVALID` | `gmem1_RVALID` |
-| `I_CH0_RREADY` | `1'b0` *(tied-off)* |
+| `I_CH0_RREADY` | `1'b0` *(상수 tie-off)* |
 | `I_CH0_RDATA` | `gmem1_RDATA` |
 | `I_CH0_RFIFONUM` | `gmem1_RFIFONUM` |
 | `I_CH0_AWVALID` | `gmem1_AWVALID` |

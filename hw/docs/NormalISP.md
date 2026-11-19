@@ -197,9 +197,9 @@ csim.code_analyzer=1
 | 오프셋 | 레지스터 | 설명 |
 |---|---|---|
 | `0x00` | `AP_CTRL` | bit0 `ap_start`(R/W/COH) / bit1 `ap_done`(R/COR) / bit2 `ap_idle`(R) / bit3 `ap_ready`(R/COR) / **bit7 `auto_restart`(R/W)** / **bit9 `interrupt`(R)** |
-| `0x04` | `GIE` | Global Interrupt Enable, bit0 |
-| `0x08` | `IER` | IP Interrupt Enable — bit0 `ap_done` 인터럽트, bit1 `ap_ready` 인터럽트 |
-| `0x0c` | `ISR` | IP Interrupt Status (R/TOW) |
+| `0x04` | `GIE` | 전역 인터럽트 활성화(Global Interrupt Enable), bit0 |
+| `0x08` | `IER` | IP 인터럽트 활성화 — bit0 `ap_done` 인터럽트, bit1 `ap_ready` 인터럽트 |
+| `0x0c` | `ISR` | IP 인터럽트 상태 (R/TOW) |
 | `0x10` / `0x14` | `raw_bayer` 하위32 / 상위32 | m_axi 포인터 물리주소 (R/W) |
 | `0x1c` / `0x20` | `rgb_out` 하위32 / 상위32 | m_axi 포인터 물리주소 (R/W) |
 | `0x28` | `width` | 입력 스칼라 (R/W) |

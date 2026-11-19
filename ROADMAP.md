@@ -14,7 +14,7 @@ Goal   : "ROADMAP.md를 stage1~stage6까지 모두 작성해줘" 요청에 대�
 -->
 # ROADMAP.md — DFXISP 프로젝트 로드맵 (Stage 0~6)
 
-**프로젝트:** DFXISP — Zynq UltraScale+ ZCU104를 위한 Resource-Aware Register/DFX
+**프로젝트:** DFXISP — Zynq UltraScale+ ZCU104를 위한 자원 인지형(Resource-Aware) Register/DFX
 분할 적응형 ISP (mAP는 register-fast path, 면적·전력은 DFX 부분재구성이 담당)
 **대상 보드:** ZCU104, `xczu7ev-ffvc1156-2-e`
 **목표:** 석사 학위논문(제주대 전자공학과, 목표 2026.10)

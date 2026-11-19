@@ -1,27 +1,26 @@
-# AMD DFX Controller adoption + dfxc_trigger_adapter.v — decision record
+# AMD DFX Controller 채택 + dfxc_trigger_adapter.v — 결정 기록
 
-**Decision (2026-08-06): the production reconfiguration path uses the AMD
-DFX Controller IP (PG374).** The hand-written `pr_controller.v` was
-initially kept as a latency instrument, then **archived later the same day**
-(`../archive/pr_controller/`) once `pr_latency_probe.v` — an auxiliary
-(optional) counter on the IP's handshake boundaries — took over the
-measurement role (§6 below).
+**결정(2026-08-06): 프로덕션 재구성 경로는 AMD DFX Controller IP(PG374)를
+사용한다.** 직접 작성한 `pr_controller.v`는 처음에는 지연 시간 측정용
+계측 장치로 남겨 두었다가, IP의 핸드셰이크 경계에 붙이는 보조(선택) 카운터인
+`pr_latency_probe.v`가 측정 역할을 넘겨받으면서 **같은 날 늦게 보관 처리**했다
+(`../archive/pr_controller/`, 아래 §6).
 
-## Why
+## 이유
 
-| | custom `pr_controller.v` | AMD DFX Controller IP |
+| | 자체 `pr_controller.v` | AMD DFX Controller IP |
 |---|---|---|
-| bitstream source | 1 fixed BRAM | AXI master fetch from DDR/flash, per-RM address table |
-| triggers | 1 wire | HW trigger ports + SW triggers, trigger→RM mapping |
-| RP support | 1 fixed | multiple Virtual Sockets (VSM) |
-| shutdown/isolation | drain_ready wire | shutdown handshake + DFX Decoupler ecosystem |
-| error handling | none | status registers, error management |
+| 비트스트림 출처 | 고정 BRAM 1개 | DDR/flash에서 AXI master로 가져옴, RM별 주소 테이블 |
+| 트리거 | 와이어 1개 | HW 트리거 포트 + SW 트리거, 트리거→RM 매핑 |
+| RP 지원 | 고정 1개 | 다중 Virtual Socket(VSM) |
+| shutdown/격리 | drain_ready 와이어 | shutdown 핸드셰이크 + DFX Decoupler 생태계 |
+| 오류 처리 | 없음 | 상태 레지스터, 오류 관리 |
 
-Growing the custom FSM to production quality would mean re-implementing all
-of the right column; the IP gives it validated. The measurement narrative
-(trigger→done breakdown) is served by the auxiliary `pr_latency_probe.v`.
+자체 FSM을 프로덕션 수준으로 키우려면 오른쪽 열의 기능을 전부 다시
+구현해야 하는데, IP는 이를 검증된 상태로 제공한다. 측정 서술(trigger→done
+구간 분해)은 보조 `pr_latency_probe.v`가 맡는다.
 
-## What connects where
+## 연결 구조
 
 ```
 checker_hysteresis ──pr_trigger/pr_busy──▶ dfxc_trigger_adapter ──▶ AMD DFX Controller
@@ -30,72 +29,68 @@ checker_hysteresis ──pr_trigger/pr_busy──▶ dfxc_trigger_adapter ──
                           rm_ap_idle ──────────▶│ shutdown-ack shim      │ decouple → DFX Decoupler(s)
 ```
 
-`dfxc_trigger_adapter.v` keeps `checker_hysteresis` unchanged and provides:
-- **per-RM one-hot HW trigger** (`vs_hw_triggers`: [0]=RM_NORMAL,
-  [1]=RM_LOW_LIGHT), held until the IP accepts — the request-until-ack rule
-  survives, so a request during a swap is never lost;
-- **busy ack** synthesized from the IP's observable activity
-  (`rm_shutdown_req | rm_decouple`);
-- **shutdown-ack shim**: `vs_rm_shutdown_ack = req & rm_ap_idle` — the same
-  drain condition the custom controller's `DRAIN_WAIT` implemented.
+`dfxc_trigger_adapter.v`는 `checker_hysteresis`를 변경하지 않고 다음을 제공한다.
+- **RM별 one-hot HW 트리거**(`vs_hw_triggers`: [0]=RM_NORMAL,
+  [1]=RM_LOW_LIGHT). IP가 받아들일 때까지 유지하므로 request-until-ack 규칙이
+  그대로 살아 있고, 스왑 중에 들어온 요청이 유실되지 않는다.
+- IP의 관측 가능한 동작(`rm_shutdown_req | rm_decouple`)으로 합성한 **busy ack**
+- **shutdown-ack shim**: `vs_rm_shutdown_ack = req & rm_ap_idle` — 자체
+  컨트롤러의 `DRAIN_WAIT`가 구현했던 것과 같은 drain 조건이다.
 
-## IP generation probe (2026-08-06) — port contract CONFIRMED
+## IP 생성 프로브(2026-08-06) — 포트 계약 확인됨
 
-The IP was actually generated on Vivado 2024.1 (`dfx_controller` v1.0,
-xczu7ev; reproducible script: `scripts/dfx/gen_dfx_controller.tcl`) with
-NUM_HW_TRIGGERS=2, TRIGGER0_TO_RM=RM_0, TRIGGER1_TO_RM=RM_1. Confirmed from
-the generated instantiation template (49 ports total):
+IP를 Vivado 2024.1에서 실제로 생성했다(`dfx_controller` v1.0, xczu7ev.
+재현 스크립트: `scripts/dfx/gen_dfx_controller.tcl`). 설정은 NUM_HW_TRIGGERS=2,
+TRIGGER0_TO_RM=RM_0, TRIGGER1_TO_RM=RM_1이다. 생성된 인스턴스화 템플릿(총 49개
+포트)에서 확인한 내용은 다음과 같다.
 
-| Generated port | Dir/width | Adapter side |
+| 생성된 포트 | 방향/폭 | 어댑터 쪽 |
 |---|---|---|
-| `vsm_VS_0_hw_triggers` | in [1:0] | `vs_hw_triggers` — **one wire per trigger, trigger i loads TRIGGERi_TO_RM** → the one-hot design matches |
+| `vsm_VS_0_hw_triggers` | in [1:0] | `vs_hw_triggers` — **트리거당 와이어 1개, 트리거 i는 TRIGGERi_TO_RM을 로드** → one-hot 설계와 일치 |
 | `vsm_VS_0_rm_shutdown_req` | out 1 | `vs_rm_shutdown_req` |
 | `vsm_VS_0_rm_shutdown_ack` | in 1 | `vs_rm_shutdown_ack` (shim = req & ap_idle) |
-| `vsm_VS_0_rm_decouple` | out 1 | `vs_rm_decouple` (→ also drives the DFX Decoupler) |
-| `vsm_VS_0_rm_reset` | out 1 | not in the adapter — wire into the RM reset tree (Stage 6) |
-| `vsm_VS_0_event_error`, `sw_shutdown_req`, `sw_startup_req` | out 1 | observability / SW flows |
-| `clk`, `reset` + `icap_clk`, `icap_reset` | in | **separate ICAP clock domain — the IP contains the CDC (CDC_STAGES param), resolving our "ICAP 100 MHz CDC" open item: just feed 100 MHz to icap_clk** |
-| `icap_o` [31:0] out / `icap_i` [31:0] in, `icap_csib`, `icap_rdwrb` | — | named from ICAPE3's perspective: IP `icap_o` → ICAPE3 `I`, IP `icap_i` ← ICAPE3 `O`; plus `icap_avail`/`icap_prdone`/`icap_prerror` inputs |
-| `m_axi_mem_*` | AR/R only, 32-bit addr | read-only bitstream-fetch master (no write channels) |
-| `s_axi_reg_*` | AXI4-Lite, 32-bit addr | SW trigger/status register access |
+| `vsm_VS_0_rm_decouple` | out 1 | `vs_rm_decouple` (→ DFX Decoupler도 구동) |
+| `vsm_VS_0_rm_reset` | out 1 | 어댑터에는 없음 — RM reset 트리에 연결(Stage 6) |
+| `vsm_VS_0_event_error`, `sw_shutdown_req`, `sw_startup_req` | out 1 | 관측 / SW 흐름 |
+| `clk`, `reset` + `icap_clk`, `icap_reset` | in | **별도 ICAP 클럭 도메인 — IP가 CDC를 내장하고 있어(CDC_STAGES 파라미터) "ICAP 100 MHz CDC" 미결 항목이 해소됨: icap_clk에 100 MHz만 공급하면 된다** |
+| `icap_o` [31:0] out / `icap_i` [31:0] in, `icap_csib`, `icap_rdwrb` | — | ICAPE3 기준으로 명명: IP `icap_o` → ICAPE3 `I`, IP `icap_i` ← ICAPE3 `O`; 그 외 `icap_avail`/`icap_prdone`/`icap_prerror` 입력 |
+| `m_axi_mem_*` | AR/R만, 32-bit addr | 읽기 전용 비트스트림 fetch master(쓰기 채널 없음) |
+| `s_axi_reg_*` | AXI4-Lite, 32-bit addr | SW 트리거/상태 레지스터 접근 |
 
-**Still open after the probe (honest):** per-RM settings
-(SHUTDOWN_REQUIRED=hw — required for the shutdown handshake to engage —
-RESET_REQUIRED, bitstream ADDRESS/SIZE table) could not be set through the
-dotted-path Tcl API in batch mode (RM-level keys errored; VS-level keys
-worked); configure them in the IP customization GUI / Block Design at
-Stage 6 and re-verify. Direct `CONFIG.ALL_PARAMS` assignment fails in 2024.1
-batch with a `GUI_SELECT_TRIGGER_3 = -1` propagation error — use the API.
+**프로브 후에도 남은 항목(솔직하게):** RM별 설정(shutdown 핸드셰이크가
+동작하려면 필요한 SHUTDOWN_REQUIRED=hw, RESET_REQUIRED, 비트스트림
+ADDRESS/SIZE 테이블)은 batch 모드의 dotted-path Tcl API로 지정할 수 없었다
+(RM 수준 키는 오류, VS 수준 키는 동작). Stage 6에서 IP 커스터마이징 GUI /
+Block Design으로 구성하고 다시 검증해야 한다. `CONFIG.ALL_PARAMS` 직접 할당은
+2024.1 batch에서 `GUI_SELECT_TRIGGER_3 = -1` 전파 오류로 실패하므로 API를
+사용한다.
 
-`checker_to_dfxc_tb.v` still validates against a **behavioral contract
-model** (not the generated netlist); an IP-integrated simulation remains a
-Stage 6 step, but the port names/widths the TB and adapter assume are now
-the generated ones.
+`checker_to_dfxc_tb.v`는 여전히 **behavioral 계약 모델**(생성된 netlist가
+아님)을 기준으로 검증한다. IP를 통합한 시뮬레이션은 Stage 6 단계로 남아 있지만,
+TB와 어댑터가 가정하는 포트 이름/폭은 이제 생성된 것과 같다.
 
-## Stage 6 integration checklist (supersedes the custom-controller wiring plan)
+## Stage 6 통합 체크리스트(자체 컨트롤러 배선 계획을 대체)
 
-1. Generate/configure the DFX Controller IP: base generation is scripted
-   (`scripts/dfx/gen_dfx_controller.tcl`, port contract confirmed — see the
-   probe section above); still to configure via GUI/BD: per-RM
-   SHUTDOWN_REQUIRED=hw, RESET settings, and the DDR bitstream
-   ADDRESS/SIZE table.
-2. Add DFX Decoupler IP on the RP boundary, driven by the IP's decouple
-   output.
-3. Wire `hyst_flags`/`ap_vld` (re-synthesized `dfxisp_accel`) →
-   `checker_hysteresis` → adapter → IP HW triggers; `rm_ap_idle` from the
-   active RM into the adapter; `vsm_VS_0_rm_reset` into the RM reset tree.
-   ICAP clock: feed 100 MHz to `icap_clk` — the IP contains the CDC
-   (probe finding), so no external CDC design is needed.
-4. Post-swap RM restart policy (who issues `ap_start` after a swap: static
-   logic vs PS) — still an open decision.
-5. PS keeps observation only (AXI4-Lite: `selected_mode`, IP status
-   registers).
-6. (Auxiliary, optional — the swap chain works without it) Latency
-   measurement: the IP has **no built-in latency counter** (status/error
-   registers only), but its handshake signals bound every phase —
-   `pr_latency_probe.v` (same directory) counts drain (shutdown req→ack)
-   and end-to-end swap (trigger→decouple release); verified inside
-   `checker_to_dfxc_tb.v` (probe: drain=4, swap=38 cycles on the contract
-   model). On the board, read it via ILA or latch into status registers.
-   The custom `pr_controller.v` is therefore **archived**
-   (`../archive/pr_controller/`) — no longer needed even as an instrument.
+1. DFX Controller IP를 생성/구성한다. 기본 생성은 스크립트로 되어 있고
+   (`scripts/dfx/gen_dfx_controller.tcl`, 포트 계약 확인됨 — 위 프로브 절
+   참고), GUI/BD로 구성해야 할 항목은 RM별 SHUTDOWN_REQUIRED=hw, RESET 설정,
+   DDR 비트스트림 ADDRESS/SIZE 테이블이다.
+2. RP 경계에 DFX Decoupler IP를 추가하고, IP의 decouple 출력으로
+   구동한다.
+3. `hyst_flags`/`ap_vld`(재합성한 `dfxisp_accel`) →
+   `checker_hysteresis` → 어댑터 → IP HW 트리거 순으로 배선한다. 활성 RM의
+   `rm_ap_idle`은 어댑터로, `vsm_VS_0_rm_reset`은 RM reset 트리로 연결한다.
+   ICAP 클럭: `icap_clk`에 100 MHz를 공급한다 — IP가 CDC를 내장하고 있으므로
+   (프로브 결과) 외부 CDC 설계는 필요 없다.
+4. 스왑 후 RM 재시작 정책(스왑 뒤 `ap_start`를 누가 발행할지: static
+   logic 대 PS) — 아직 결정되지 않았다.
+5. PS는 관찰만 담당한다(AXI4-Lite: `selected_mode`, IP 상태
+   레지스터).
+6. (보조, 선택 — 없어도 스왑 체인은 동작한다) 지연 시간 측정: IP에는
+   **내장 지연 카운터가 없지만**(상태/오류 레지스터뿐) 핸드셰이크 신호가 모든
+   구간의 경계를 정해 준다. `pr_latency_probe.v`(같은 디렉터리)가 drain
+   (shutdown req→ack)과 end-to-end 스왑(trigger→decouple 해제)을 센다.
+   `checker_to_dfxc_tb.v` 안에서 검증했다(프로브: 계약 모델에서 drain=4,
+   swap=38 cycle). 보드에서는 ILA로 읽거나 상태 레지스터에 래치한다.
+   따라서 자체 `pr_controller.v`는 **보관 처리**했다
+   (`../archive/pr_controller/`) — 계측 장치로도 더 이상 필요하지 않다.

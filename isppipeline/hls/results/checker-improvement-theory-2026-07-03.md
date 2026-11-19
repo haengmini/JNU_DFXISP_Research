@@ -16,7 +16,7 @@ T = (1/N)·Σᵢ 1[xᵢ < τ], 판정 임계 t₀ = 0.80. downstream 소비자�
 
 ---
 
-## 1. Decision theory — 단일 통계량·단일 임계는 언제 최적인가
+## 1. 결정 이론 — 단일 통계량·단일 임계는 언제 최적인가
 
 ### 1.1 이진 가설검정으로서의 NORMAL/LOW_LIGHT 판정
 
@@ -51,8 +51,8 @@ E[mAP] = π₀·[(1−FPR)·U(N|N) + FPR·U(LL|N)] + π₁·[(1−TPR)·U(N|LL) 
 
 | 상황 | normal arm | low-light arm(최적: ll_bin_only) | Δ (오판 비용) |
 |---|---|---|---|
-| COCO(normal scene) | 0.2476 | 0.2089 | **C_FA = 0.0387** |
-| ExDark(dark scene) | 0.1053 | 0.2171 | **C_miss = 0.1118** |
+| COCO(일반 장면) | 0.2476 | 0.2089 | **C_FA = 0.0387** |
+| ExDark(어두운 장면) | 0.1053 | 0.2171 | **C_miss = 0.1118** |
 
 C_miss ≈ 2.9 × C_FA — 비용이 뚜렷이 **비대칭**이다. Bayes LR 임계:
 
@@ -97,9 +97,9 @@ Thm 2.8.1) 이진 양자화 기반 검정의 error exponent(Chernoff–Stein)는
 
 ---
 
-## 2. Photometry / exposure theory — 왜 log-domain 통계가 표준인가
+## 2. 광도계 / 노출 이론 — 왜 log-domain 통계가 표준인가
 
-### 2.1 log-average luminance (geometric mean)
+### 2.1 log-average luminance (기하평균)
 
 Tone mapping과 카메라 AE의 표준 scene-brightness 척도는 log-average luminance다
 (Reinhard, Stark, Shirley & Ferwerda 2002, ACM TOG/SIGGRAPH;
@@ -136,7 +136,7 @@ Highlight 보호형 AE는 상위 percentile(예: 99%)을, shadow 판단은 하�
 percentile 수를 늘리는 것: 예컨대 {F̂(τ/4), F̂(τ), F̂(4τ)} 세 점이면 "τ 근방 회색 장면"과
 "진짜 암흑 + highlight" 장면을 분리할 수 있다(§1.3의 실패 모드 해소).
 
-### 2.3 HW-cheap log₂-mean: leading-one detector
+### 2.3 HW 저비용 log₂-mean: leading-one detector
 
 부동소수점 log 없이 스트리밍 log₂-mean을 구현할 수 있다:
 
@@ -154,7 +154,7 @@ checker에 가산기 하나 추가하는 수준**, II=1 스트리밍 유지, BRA
 
 ---
 
-## 3. Sensor noise physics — 원리적 low-light 정의는 밝기가 아니라 SNR
+## 3. 센서 노이즈 물리 — 원리적 low-light 정의는 밝기가 아니라 SNR
 
 ### 3.1 EMVA 1288 카메라 모델
 
@@ -215,7 +215,7 @@ gain이 높으면 전자 수가 적어 SNR이 낮기 때문이다.
 
 ---
 
-## 4. Temporal stability / hysteresis — flapping의 수리
+## 4. 시간적 안정성 / hysteresis — flapping의 수리
 
 PR 비용 c_PR(~ms 재구성 + 해당 구간 frame 무효)이 있으므로 per-frame 독립 판정은
 경계 근방에서 진동(flapping)한다. RESEARCH §5.2에 스케줄러 계층 hysteresis(0.80/0.20 밴드
@@ -244,7 +244,7 @@ h ≥ σ_T · Q⁻¹(α)        예: σ_T=0.05, α=10⁻⁴ → h ≥ 0.05·3.72
 결코 최적이 아니고, 비용이 커질수록 밴드는 완만하게(세제곱근으로) 넓어져야 한다.
 현행 0.80/0.20 (h=0.6)은 σ_T가 0.16 이하인 한 α<10⁻⁴를 만족 — 충분히 보수적.
 
-### 4.2 K-of-N voting / min-dwell
+### 4.2 K-of-N 투표 / min-dwell
 
 연속 N 프레임 동의 요구 시 iid 가정 하에 오전환 확률은 αᴺ으로 지수 감소; 지연은 N 프레임.
 실측(scheduler_sim, temporal_N=3: mismatch 0.015, thrashing 0)과 정합.
@@ -258,7 +258,7 @@ S_t = λ·T_t + (1−λ)·S_{t−1}. 정상상태 분산 σ_S² = σ_T²·λ/(2�
 가산기/시프터 — 사실상 무료이며, 밴드 폭 h를 같은 α에서 1/2.6로 줄이거나 같은 h에서
 α를 급감시킨다.
 
-### 4.4 CUSUM change detection
+### 4.4 CUSUM 변화 검출
 
 Page 1954 (Biometrika 41:100–115; https://en.wikipedia.org/wiki/CUSUM):
 
@@ -284,7 +284,7 @@ CUSUM의 minimax 최적성(주어진 ARL₀에서 최악-경우 검출지연 최
 
 ---
 
-## 5. Estimator variance / subsampling — 전 픽셀을 읽을 필요가 없다
+## 5. 추정량 분산 / 서브샘플링 — 전 픽셀을 읽을 필요가 없다
 
 ### 5.1 이항 표본오차
 
@@ -327,7 +327,7 @@ RESEARCH의 Y=(R+2G+B)/4에서 G 가중 1/2와 정합) 하거나 (ii) 16×16 타
 
 ---
 
-## 6. Threshold adaptivity — Otsu/entropy는 이 문제에 역효과
+## 6. 임계값 적응성 — Otsu/entropy는 이 문제에 역효과
 
 ### 6.1 Otsu의 수리와 HW 비용
 
@@ -388,7 +388,7 @@ exposure/gain 메타데이터에 따라 host가 AXI-lite로 갱신하는 slow ad
 
 ---
 
-## References
+## 참고문헌
 
 전체 서지(원 25편 + 2026-07-07 최신 응용사례 4편 추가, 링크 포함)는
 `references-index-2026-07-07.md` § A 참고.

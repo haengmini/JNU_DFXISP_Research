@@ -39,10 +39,10 @@ Sources: Makefile, tests/{golden_vectors,default_isp_golden_vectors,
 
 | 순서 | 명령 | 종료 코드 | 실측 wall-clock | 검증량 | 결과 |
 |---:|---|---:|---:|---:|---|
-| 1 | `make csim` | 0 | 1.01 s | 726 pixels | PASS |
-| 2 | `make default-isp-verify` | 0 | 0.99 s | 528 pixels | PASS |
-| 3 | `make lowlight-isp-verify` | 0 | 0.84 s | 147 pixels | PASS |
-| 4 | `make verify-new-arms` | 0 | 0.23 s | 40 trials / 15,966 channel samples | PASS |
+| 1 | `make csim` | 0 | 1.01 s | 726 픽셀 | PASS |
+| 2 | `make default-isp-verify` | 0 | 0.99 s | 528 픽셀 | PASS |
+| 3 | `make lowlight-isp-verify` | 0 | 0.84 s | 147 픽셀 | PASS |
+| 4 | `make verify-new-arms` | 0 | 0.23 s | 40회 시행 / 채널 샘플 15,966개 | PASS |
 
 컴파일은 세 C-sim 모두 `g++ -std=c++17 -O2 -Wall -Wextra -Werror
 -Wno-unknown-pragmas`로 수행됐다. 전체 출력의 핵심 종료 문구는 다음과 같았다.

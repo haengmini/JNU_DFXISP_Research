@@ -321,12 +321,12 @@ EMVA 1288 R3.0 (2010); Janesick 2007; Rose 1948; Hoeffding 1963; Brown/Cai/DasGu
 2001; Cochran 1977; Schmitt 1938; Dixit 1989; Page 1954; Rabiner 1989.
 (전체 서지 + 대중적 설명 각주 링크는 `references-index-2026-07-07.md` § A, § B 참고.)
 
-[^youden]: Youden's J statistic — see `references-index-2026-07-07.md` § B.
+[^youden]: Youden's J statistic — `references-index-2026-07-07.md` § B 참고.
 
-[^bayesopt]: Bayesian optimization — see `references-index-2026-07-07.md` § B.
+[^bayesopt]: Bayesian optimization — `references-index-2026-07-07.md` § B 참고.
 
-[^logmean]: log-average luminance / Weber-Fechner — see `references-index-2026-07-07.md` § B.
+[^logmean]: log-average luminance / Weber-Fechner — `references-index-2026-07-07.md` § B 참고.
 
-[^subsample]: 1/16 systematic subsampling — see `references-index-2026-07-07.md` § B.
+[^subsample]: 1/16 systematic subsampling — `references-index-2026-07-07.md` § B 참고.
 
-[^schmitt-dixit]: Schmitt trigger hysteresis / Dixit optimal-inaction — see `references-index-2026-07-07.md` § B.
+[^schmitt-dixit]: Schmitt trigger hysteresis / Dixit optimal-inaction — `references-index-2026-07-07.md` § B 참고.

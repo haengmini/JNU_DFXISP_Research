@@ -46,7 +46,7 @@ sliding buffer**(`row_buf[3][960]`)로 교체. 매 출력 row마다 y-1/y/y+1 bi
 
 첫 csynth(리팩터 직후, 최적화 전)에서 **tone 스테이지가 자원을 지배**함을 발견:
 
-| instance | BRAM | DSP | FF | LUT |
+| 인스턴스 | BRAM | DSP | FF | LUT |
 |---|---|---|---|---|
 | run_normal | 0 | 15 | 27,605 | 23,647 |
 | run_low_light | 3 | 15 | 28,611 | 25,370 |
@@ -74,7 +74,7 @@ README·SPEC에 이미 "HW에서는 256-엔트리 LUT로 대체 가능"이라 �
 > before/after 기록이라 역사적 사실로 그대로 남긴다 — 아래 표만 최신 수치로 교체한다.
 
 ### 4.1 타이밍
-| Clock | Target | Estimated | Uncertainty |
+| Clock | 목표 | 추정 | 불확실성 |
 |---|---|---|---|
 | ap_clk | 5.00 ns | **3.650 ns** | 1.35 ns |
 
@@ -102,7 +102,7 @@ low-light 알고리즘 변경과 무관함을 재확인).
 **매우 여유 있는 풋프린트**(unified top, 두 RM 모드 코드가 모두 상주 — 아직 실제 DFX 분리 전).
 
 ### 4.4 latency (design envelope, 최대 지원 해상도 1920×1080 기준 보고값, 재합성 후 실측)
-| instance | min cycles | max cycles | max absolute(@target 5ns) |
+| 인스턴스 | 최소 cycles | 최대 cycles | 최대 절대시간(@target 5ns) |
 |---|---|---|---|
 | run_normal | 171 | 18,662,427 | 93.312 ms |
 | run_low_light | 74 | 2,604,428 | 13.022 ms |

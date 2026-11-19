@@ -3,13 +3,13 @@
 File   : isppipeline/hls/results/blc-fix-resynthesis-2026-07-03.md
 Date   : 2026-07-03
 Time   : 08:55 KST
-Function: Low-light BLC relaxation applied to the canonical HW/SW pipeline
+Function: 저조도 BLC 완화를 정본 HW/SW 파이프라인
           (src/dfxisp_accel.cpp, tools/gen_golden_vectors.py,
-          tools/isp_pipeline_ver1.py) and the full Vitis HLS + Vivado DFX
-          flow re-run end to end, combined with the pblock floorplan fix
-          from phase0-2-execution-2026-07-03.md.
-Goal   : "반영해서 재합성 해봐" (apply it and re-synthesize) -- close the loop
-          on the low-light mAP root-cause finding with real HW numbers.
+          tools/isp_pipeline_ver1.py)에 반영하고, phase0-2-execution-2026-07-03.md의
+          pblock floorplan 수정과 함께 Vitis HLS + Vivado DFX 전체 흐름을
+          처음부터 끝까지 다시 실행한다.
+Goal   : "반영해서 재합성 해봐" (반영해서 재합성해 보라) -- 저조도 mAP 근본 원인
+          발견을 실제 HW 수치로 마무리한다.
 =============================================================================
 -->
 # BLC 완화 정본 반영 + 전체 재합성 (2026-07-03)
