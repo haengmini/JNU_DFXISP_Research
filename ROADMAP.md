@@ -14,6 +14,8 @@ Goal   : "ROADMAP.md를 stage1~stage6까지 모두 작성해줘" 요청에 대�
 -->
 # ROADMAP.md — DFXISP 프로젝트 로드맵 (Stage 0~6)
 
+이 문서는 2026년 8월 설계 단계의 기록입니다. 이후 보드 실험과 현재 검증 범위는 [STATUS.md](STATUS.md)를 참고하세요.
+
 **프로젝트:** DFXISP — Zynq UltraScale+ ZCU104를 위한 Resource-Aware Register/DFX
 분할 적응형 ISP (mAP는 register-fast path, 면적·전력은 DFX 부분재구성이 담당)
 **대상 보드:** ZCU104, `xczu7ev-ffvc1156-2-e`

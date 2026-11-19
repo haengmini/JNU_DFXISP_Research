@@ -1,41 +1,60 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.738625",
-   "Default View_TopLeft":"-363,24",
+   "Default View_ScaleFactor":"0.592988",
+   "Default View_TopLeft":"1683,3",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
-preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 2 -x 910 -y 120 -defaultsOSRD
-preplace inst NormalISP_0 -pg 1 -lvl 2 -x 910 -y 280 -defaultsOSRD
-preplace inst ps8_0_axi_periph -pg 1 -lvl 3 -x 1450 -y 160 -defaultsOSRD
-preplace inst rst_ps8_0_100M -pg 1 -lvl 3 -x 1450 -y 380 -defaultsOSRD
-preplace inst axi_smc -pg 1 -lvl 1 -x 230 -y 90 -defaultsOSRD
-preplace inst dfx_controller_0 -pg 1 -lvl 1 -x 230 -y 370 -defaultsOSRD
-preplace inst dfx_decoupler_0 -pg 1 -lvl 2 -x 910 -y 490 -defaultsOSRD
-preplace inst icap_dfx_bridge_0 -pg 1 -lvl 1 -x 230 -y 690 -defaultsOSRD
-preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 2 1 1250J 120n
-preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 -20 600 560 660 1270
-preplace netloc rst_ps8_0_100M_peripheral_aresetn 1 0 4 -10 580 540 10 1260J 20 1640
-preplace netloc dfx_controller_0_vsm_VS_0_rm_decouple 1 1 1 550 430n
-preplace netloc dfx_controller_0_icap_o 1 0 2 -70 820 520
-preplace netloc icap_dfx_bridge_0_icap_i 1 1 1 490 290n
-preplace netloc dfx_controller_0_icap_rdwrb 1 0 2 -50 800 510
-preplace netloc icap_dfx_bridge_0_icap_avail 1 1 1 480 330n
-preplace netloc icap_dfx_bridge_0_icap_prdone 1 1 1 470 350n
-preplace netloc icap_dfx_bridge_0_icap_prerror 1 1 1 500 370n
-preplace netloc dfx_controller_0_icap_csib 1 0 2 -60 810 530
-preplace netloc axi_smc_M00_AXI 1 1 1 N 90
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 2 1 1250J 80n
-preplace netloc ps8_0_axi_periph_M00_AXI 1 1 3 590 0 NJ 0 1630
-preplace netloc dfx_decoupler_0_rp_CTRL 1 1 2 570 640 1240
-preplace netloc NormalISP_0_m_axi_gmem0 1 1 2 580 20 1230
-preplace netloc dfx_decoupler_0_s_GMEM0 1 0 3 -70 590 550J 650 1230
-preplace netloc NormalISP_0_m_axi_gmem1 1 1 2 600 30 1240
-preplace netloc dfx_decoupler_0_s_GMEM1 1 0 3 -30 780 NJ 780 1220
-preplace netloc dfx_controller_0_M_AXI_MEM 1 0 2 0 570 460
-preplace netloc ps8_0_axi_periph_M01_AXI 1 0 4 -40 790 NJ 790 NJ 790 1630
-levelinfo -pg 1 -90 230 910 1450 1660
-pagesize -pg 1 -db -bbox -sgen -90 -10 1660 900
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 5 -x 1920 -y 600 -defaultsOSRD
+preplace inst ps8_0_axi_periph -pg 1 -lvl 6 -x 2410 -y 320 -defaultsOSRD
+preplace inst rst_ps8_0_100M -pg 1 -lvl 2 -x 520 -y 830 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 4 -x 1430 -y 590 -defaultsOSRD
+preplace inst dfx_controller_0 -pg 1 -lvl 3 -x 980 -y 200 -defaultsOSRD
+preplace inst dfx_decoupler_0 -pg 1 -lvl 8 -x 3160 -y 550 -defaultsOSRD
+preplace inst icap_dfx_bridge_0 -pg 1 -lvl 4 -x 1430 -y 110 -defaultsOSRD
+preplace inst axi_shutdown_ctrl -pg 1 -lvl 7 -x 2770 -y 340 -defaultsOSRD
+preplace inst axi_shutdown_gmem0 -pg 1 -lvl 3 -x 980 -y 1070 -defaultsOSRD
+preplace inst axi_shutdown_gmem1 -pg 1 -lvl 3 -x 980 -y 530 -defaultsOSRD
+preplace inst shutdown_and_01 -pg 1 -lvl 1 -x 170 -y 780 -defaultsOSRD
+preplace inst shutdown_and_all -pg 1 -lvl 2 -x 520 -y 470 -defaultsOSRD
+preplace inst rm_reset_not -pg 1 -lvl 7 -x 2770 -y 560 -defaultsOSRD
+preplace inst rm_aresetn_and -pg 1 -lvl 8 -x 3160 -y 870 -defaultsOSRD
+preplace inst isp_rp -pg 1 -lvl 9 -x 3500 -y 540 -defaultsOSRD
+preplace netloc axi_shutdown_ctrl_in_shutdown 1 0 8 10 690 NJ 690 NJ 690 NJ 690 NJ 690 NJ 690 NJ 690 2940
+preplace netloc axi_shutdown_gmem0_in_shutdown 1 0 4 20 710 NJ 710 700J 740 1220
+preplace netloc axi_shutdown_gmem1_in_shutdown 1 1 3 340 660 NJ 660 1210
+preplace netloc dfx_controller_0_icap_csib 1 3 1 1240 80n
+preplace netloc dfx_controller_0_icap_o 1 3 1 N 100
+preplace netloc dfx_controller_0_icap_rdwrb 1 3 1 N 140
+preplace netloc dfx_controller_0_vsm_VS_0_rm_decouple 1 3 5 NJ 260 1600J 170 NJ 170 NJ 170 2970
+preplace netloc dfx_controller_0_vsm_VS_0_rm_reset 1 3 4 NJ 280 1610J 180 NJ 180 2570J
+preplace netloc dfx_controller_0_vsm_VS_0_rm_shutdown_req 1 2 5 730 670 1230 460 NJ 460 NJ 460 2600
+preplace netloc icap_dfx_bridge_0_icap_avail 1 3 2 1280 220 1590
+preplace netloc icap_dfx_bridge_0_icap_i 1 3 2 1220 20 1570
+preplace netloc icap_dfx_bridge_0_icap_prdone 1 3 2 1290 200 1580
+preplace netloc icap_dfx_bridge_0_icap_prerror 1 3 2 1270J 210 1570
+preplace netloc rm_aresetn_and_Res 1 8 1 3330 560n
+preplace netloc rm_reset_not_Res 1 7 1 2950 560n
+preplace netloc rst_ps8_0_100M_peripheral_aresetn 1 2 6 720 700 1280 480 NJ 480 2260 480 2590 480 2960
+preplace netloc shutdown_and_01_Res 1 1 1 320 460n
+preplace netloc shutdown_and_all_Res 1 2 1 730 250n
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 1 8 330 720 710 680 1260 490 1610 490 2250 490 2580 490 2990 370 3330J
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 1 5 340 730 NJ 730 NJ 730 NJ 730 2230
+preplace netloc NormalISP_0_m_axi_gmem0 1 7 3 3000 380 NJ 380 3670
+preplace netloc NormalISP_0_m_axi_gmem1 1 7 3 3010 390 NJ 390 3680
+preplace netloc axi_shutdown_ctrl_M_AXI 1 7 1 2980 270n
+preplace netloc axi_shutdown_gmem0_M_AXI 1 3 1 1290 550n
+preplace netloc axi_shutdown_gmem1_M_AXI 1 3 1 1220 460n
+preplace netloc axi_smc_M00_AXI 1 4 1 1570 570n
+preplace netloc dfx_controller_0_M_AXI_MEM 1 3 1 1240 220n
+preplace netloc dfx_decoupler_0_rp_CTRL 1 8 1 N 520
+preplace netloc dfx_decoupler_0_s_GMEM0 1 2 7 750 710 NJ 710 NJ 710 NJ 710 NJ 710 NJ 710 3310
+preplace netloc dfx_decoupler_0_s_GMEM1 1 2 7 750 400 NJ 400 NJ 400 2240J 470 NJ 470 2960J 400 3320
+preplace netloc ps8_0_axi_periph_M00_AXI 1 6 1 N 310
+preplace netloc ps8_0_axi_periph_M01_AXI 1 2 5 740 720 NJ 720 NJ 720 NJ 720 2560
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_FPD 1 5 1 2230 240n
+levelinfo -pg 1 -10 170 520 980 1430 1920 2410 2770 3160 3500 3700
+pagesize -pg 1 -db -bbox -sgen -10 0 3700 1200
 "
 }
 {

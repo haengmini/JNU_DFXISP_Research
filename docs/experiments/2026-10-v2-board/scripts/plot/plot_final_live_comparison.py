@@ -2,10 +2,8 @@
 Baseline: YOLO deployed; SSD existing weights re-calibrated on v2 train, SE fixed.
 Source JSONs, exact values, CSV and Markdown accompany charts. No fabricated CI.
 """
-# NOTE (repository copy): this script documents how the figure was drawn. It resolves its data root from the script location (R below)
-# and expects the original working layout (dfx_live/..., ssd/dfx_live/...). The same measurement JSON files are published under
-# docs/experiments/2026-10-v2-board/results/ in a flattened layout, so re-drawing from this repository requires adjusting SOURCES.
 # Optional Korean font: set DFXISP_FONT to a .ttf path.
+import argparse
 import json,csv
 from pathlib import Path
 import numpy as np
@@ -13,12 +11,15 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-R=Path(__file__).resolve().parent
-O=R/'final_live_comparison';O.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[2] / 'results'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--out', type=Path, required=True)
+O = parser.parse_args().out
+O.mkdir(parents=True, exist_ok=True)
 import os
 if os.environ.get('DFXISP_FONT'): font_manager.fontManager.addfont(os.environ['DFXISP_FONT'])
 plt.rcParams.update({'font.family':'Noto Sans KR','axes.unicode_minus':False,'font.size':12,'svg.fonttype':'none'})
-SOURCES={'YOLOv8n':R/'dfx_live/v2_quant/dfx_live/dfx_live_analysis.json','SSD-MobileNet':R/'ssd/dfx_live/v2_quant/ssd_dfx_live/ssd_dfx_live_analysis.json'}
+SOURCES={'YOLOv8n':R/'yolo_dfx_live/dfx_live_analysis.json','SSD-MobileNet':R/'ssd/dfx_live/v2_quant/ssd_dfx_live/ssd_dfx_live_analysis.json'}
 SUB=[('day','주간'),('night','야간'),('mixed','혼합')]
 ARMS=[('normal','Normal 고정'),('lowlight','Lowlight 고정'),('dfx_live','DFX live')]
 rows=[];fig,axs=plt.subplots(2,3,figsize=(17,9),sharey=True)

@@ -89,7 +89,7 @@ SSD-MobileNet 모델을 보드에서 돌렸더니, 컴퓨터에서 돌린 결과
 ## 다시 만들어 보려면
 
 - 보드 실험은 ZCU104 보드와 Vivado, Vitis 2024.1이 필요하고, 모델 파일과 사진 데이터는 이 저장소에 없습니다.
-- 그래프는 `results/final_live_comparison/comparison.csv`에서 `scripts/plot/plot_final_live_comparison.py`로 다시 그릴 수 있습니다.
+- 저장된 실험 JSON에서 그래프와 CSV를 재생성하는 방법 및 보드 파일 체크섬은 [재현 안내](REPRODUCE.md)를 참고하세요.
 - `scripts/audit/board_prefix.py`와 `board_fullint.py`는 보드와 파일을 주고받으므로 실행 전에 환경변수 `BOARD_CHANNEL_URL`에 보드와 통신하는 주소를 설정해야 합니다.
 
 ## 하드웨어 변경 (별도 커밋)

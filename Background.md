@@ -164,7 +164,7 @@
 - [`isppipeline/hls/results/lowlight-feature-principles-2026-07-05.md`](isppipeline/hls/results/lowlight-feature-principles-2026-07-05.md) — SNR, high-frequency feature, VST, binning, denoise 선택 원리.
 - [`isppipeline/hls/results/checker-principles-2026-07-05.md`](isppipeline/hls/results/checker-principles-2026-07-05.md) — dark-ratio checker의 광도·노이즈·표본·시간축 원리.
 - [`isppipeline/hls/checker/checker_hysteresis.md`](isppipeline/hls/checker/checker_hysteresis.md) — 현재 60/64% hysteresis, dwell, request/ack와 testbench 결과.
-- [`isppipeline/sw/sim/binning.md`](isppipeline/sw/sim/binning.md), [`blc.md`](isppipeline/sw/sim/blc.md), [`gain.md`](isppipeline/sw/sim/gain.md), [`gamma.md`](isppipeline/sw/sim/gamma.md) — 현재 SW pipeline의 stage별 동작과 실험 메모.
+- [`binning.md`](isppipeline/sw/sim/binning/binning.md), [`blc.md`](isppipeline/sw/sim/blc/blc.md), [`gain.md`](isppipeline/sw/sim/gain/gain.md), [`gamma.md`](isppipeline/sw/sim/gamma/gamma.md) — SW pipeline의 stage별 동작과 실험 메모.
 
 ## 18. 인용 시 주의사항
 
