@@ -2,6 +2,8 @@
 Baseline: YOLO deployed; SSD existing weights re-calibrated on v2 train, SE fixed.
 Source JSONs, exact values, CSV and Markdown accompany charts. No fabricated CI.
 """
+# Optional Korean font: set DFXISP_FONT to a .ttf path.
+import argparse
 import json,csv
 from pathlib import Path
 import numpy as np
@@ -9,11 +11,15 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-R=Path(__file__).resolve().parent
-O=R/'final_live_comparison';O.mkdir(exist_ok=True)
-font_manager.fontManager.addfont('/opt/data/home/.local/share/fonts/NotoSansKR.ttf')
+R=Path(__file__).resolve().parents[2] / 'results'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--out', type=Path, required=True)
+O = parser.parse_args().out
+O.mkdir(parents=True, exist_ok=True)
+import os
+if os.environ.get('DFXISP_FONT'): font_manager.fontManager.addfont(os.environ['DFXISP_FONT'])
 plt.rcParams.update({'font.family':'Noto Sans KR','axes.unicode_minus':False,'font.size':12,'svg.fonttype':'none'})
-SOURCES={'YOLOv8n':R/'dfx_live/v2_quant/dfx_live/dfx_live_analysis.json','SSD-MobileNet':R/'ssd/dfx_live/v2_quant/ssd_dfx_live/ssd_dfx_live_analysis.json'}
+SOURCES={'YOLOv8n':R/'yolo_dfx_live/dfx_live_analysis.json','SSD-MobileNet':R/'ssd/dfx_live/v2_quant/ssd_dfx_live/ssd_dfx_live_analysis.json'}
 SUB=[('day','주간'),('night','야간'),('mixed','혼합')]
 ARMS=[('normal','Normal 고정'),('lowlight','Lowlight 고정'),('dfx_live','DFX live')]
 rows=[];fig,axs=plt.subplots(2,3,figsize=(17,9),sharey=True)
@@ -33,10 +39,9 @@ for ri,(model,path) in enumerate(SOURCES.items()):
   if ci==0:ax.set_ylabel('보드 mAP50-95')
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
-fig.legend(handles=[Patch(facecolor='#8795a4',edgecolor='black',hatch='//',label='기준 모델'),Patch(facecolor='#3986c1',edgecolor='black',label='균형학습 모델: 3시드 평균'),Line2D([],[],marker='o',linestyle='',color='#163955',label='개별 시드')],loc='lower center',bbox_to_anchor=(.5,.045),ncol=3,frameon=False)
-fig.suptitle('YOLO 및 SSD 보드 실측: 고정 ISP와 실제 DFX 자동 전환',fontsize=18,y=.985)
-fig.text(.5,.015,'YOLO 기준: 기존 배포 모델 / SSD 기준: 기존 가중치 재보정 + SE 수정. 막대 위 수치는 평균, 점은 시드별 값.',ha='center',fontsize=11)
-fig.tight_layout(rect=(0,.10,1,.95))
+fig.legend(handles=[Patch(facecolor='#8795a4',edgecolor='black',hatch='//',label='기준 모델'),Patch(facecolor='#3986c1',edgecolor='black',label='균형학습 모델: 3시드 평균'),Line2D([],[],marker='o',linestyle='',color='#163955',label='개별 시드')],loc='lower center',bbox_to_anchor=(.5,.01),ncol=3,frameon=False)
+fig.suptitle('YOLO 및 SSD 보드 실측',fontsize=18,y=.985)
+fig.tight_layout(rect=(0,.06,1,.95))
 for ext in ('png','pdf','svg'):fig.savefig(O/f'final_board_live.{ext}',dpi=300)
 plt.close(fig)
 with (O/'comparison.csv').open('w',newline='') as f:

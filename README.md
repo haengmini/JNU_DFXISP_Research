@@ -1,26 +1,29 @@
 # DFXISP: 어두운 곳에서도 물체를 잘 찾는 카메라 영상 처리
 
-카메라가 어두운 장면을 찍으면 컴퓨터가 사람, 자동차, 자전거를 잘 못 찾습니다. 이 프로젝트는 **장면이 밝은지 어두운지에 따라 영상 처리 회로를 실시간으로 바꿔 끼우는 방법**을 만들고, 실제 FPGA 보드에서 잘 되는지 측정합니다.
+카메라가 어두운 장면을 찍으면 컴퓨터가 사람, 자동차, 자전거를 잘 못 찾습니다. 이 프로젝트는 **장면 밝기에 따라 영상 처리 회로를 실행 중에 교체하는 방법**을 만들고, FPGA 보드에서 파일 기반 프레임을 순차 처리해 검증합니다.
 
 ## 한눈에 보기
 
-![DFXISP 동작 흐름](docs/assets/overview_flow.png)
+![DFXISP 시스템 구조](docs/assets/overview_architecture.png)
 
-1. 카메라는 사람이 보는 사진이 아니라 **원본 데이터(RAW)** 를 냅니다.
-2. **밝기 판단기(checker)** 가 장면이 밝은지 어두운지 봅니다.
-3. **ISP**(영상 처리 회로)가 원본 데이터를 컬러 영상으로 바꿉니다. 밝은 장면에는 `NormalISP`, 어두운 장면에는 `LowlightISP`를 씁니다. 칩 안에는 둘 중 하나만 올라가 있고, 장면이 바뀌면 그 자리만 **부분 재구성**(DFX)으로 교체합니다.
-4. **물체 찾는 AI**(검출 모델)가 영상에서 사람, 자동차, 자전거의 위치를 찾습니다.
+그림의 각 블록은 다음과 같이 움직입니다.
+
+- **ARM 프로세서(PS)와 DDR4:** 카메라 원본 데이터(RAW)를 메모리에 올리고, 결과 영상을 돌려받습니다.
+- **Scene Checker:** 프레임이 밝은지 어두운지 판정합니다. 짧은 시간에 판정이 계속 뒤집히지 않도록 히스테리시스를 둡니다.
+- **AMD DFX Controller:** 판정에 따라 교체 자리의 회로를 부분 재구성으로 바꿉니다.
+- **Reconfigurable Partition(ISP):** 두 ISP 중 하나만 올라가는 자리입니다. 밝은 장면에는 `RM_NORMAL`, 어두운 장면에는 `RM_LOW_LIGHT`가 올라갑니다. ISP는 원본 데이터를 컬러 영상으로 바꾸는 처리 회로입니다.
+- **DPU:** 컬러 영상에서 사람, 자동차, 자전거의 위치를 찾는 AI를 돌리는 전용 회로입니다.
 
 ## 왜 이렇게 하나요?
 
 - 어두운 장면에 잘 맞는 처리와 밝은 장면에 잘 맞는 처리는 서로 다릅니다. 하나로 둘 다 잘하기는 어렵습니다.
-- 두 회로를 칩에 **항상 함께** 올려 두면 자리와 전력이 더 듭니다. 필요한 쪽만 바꿔 올리면 자원을 아낄 수 있습니다.
+- 두 회로를 칩에 항상 함께 올려 두는 구성과 비교해, 필요한 회로 하나를 올리는 설계의 FPGA 자원 사용량을 평가합니다.
 
 ## 결과 한 장 요약
 
 ![정확도 요약](docs/assets/summary_accuracy.png)
 
-실제 ZCU104 보드에서 잰 값입니다. 숫자가 높을수록 물체를 더 정확히 찾습니다.
+실제 ZCU104 보드에서 잰 값입니다. 숫자가 높을수록 물체를 더 정확히 찾습니다. 줄무늬 막대는 기준 모델, 파란 막대는 낮과 밤 사진을 함께 학습한 새 모델(학습 3회 평균)입니다. YOLOv8n의 기준은 기존 배포 모델이고, SSD-MobileNet의 기준은 같은 가중치를 같은 방식으로 다시 변환하고 오류를 고친 모델입니다.
 
 - **밤:** 크게 좋아졌습니다. YOLOv8n은 0.28에서 0.41로, SSD-MobileNet은 0.20에서 0.25로 올랐습니다.
 - **낮과 밤 섞음:** 두 모델 모두 좋아졌습니다.
@@ -62,12 +65,15 @@
 
 ## 어디부터 읽을까요?
 
+처음 시작한다면 [튜토리얼](TUTORIAL.md)에서 PC 실습과 ZCU104 실습 중 필요한 경로를 선택하세요.
+현재 두 실습에서 사용하는 검출기는 YOLOv8n입니다. 위의 SSD-MobileNet 결과는 10월 비교 실험 기록입니다.
+
 | 이런 분은 | 여기를 보세요 |
 |---|---|
 | 결과가 궁금한 분 | [`docs/experiments/2026-10-v2-board/README.md`](docs/experiments/2026-10-v2-board/README.md) |
 | 숫자 표를 보고 싶은 분 | [`docs/experiments/2026-10-v2-board/results/final_live_comparison/comparison.md`](docs/experiments/2026-10-v2-board/results/final_live_comparison/comparison.md) |
 | 연구 목표와 설계가 궁금한 분 | [`SPEC.md`](SPEC.md) 와 [`ROADMAP.md`](ROADMAP.md), 연구 계획서 [`research_plan/DFXISP_연구계획서.pdf`](research_plan/DFXISP_연구계획서.pdf) |
-| 진행 상황이 궁금한 분 | [`ROADMAP.md`](ROADMAP.md) |
+| 진행 상황이 궁금한 분 | [현재 상태](STATUS.md), [8월 연구 로드맵](ROADMAP.md) |
 | 회로 코드를 보고 싶은 분 | `isppipeline/hls/` (회로 설계 소스), `hw/` (보드 구현) |
 
 ## 폴더 구조
@@ -157,7 +163,7 @@ Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RA
 5. **RM_LOW_LIGHT의 저조도 특화 요소는 `2x2 binning-demosaic + 완화 BLC + gain 2.0x`다.** 이득 귀속(기대 vs 실측)은 `results/lowlight-module-techniques-2026-07-10.md` — 주효인은 완화 BLC, binning은 real-RAW에서 조건부, 별도 톤 LUT는 기각.
 6. DFX 실증 전에는 C-Sim/Python golden으로 산술 정합을 먼저 고정한다.
 
-## 현재 상태 (2026-08-04)
+## 2026-08-04 당시 상태
 
 - **SW 트랙 (Stage 0~3): 절차 완료, real-RAW 기준으로 동결** — golden/baseline core, checker(+principled-v3 SOTA 후속), tone RM 산술+이득귀속, mAP 평가. **Stage 3 "정확도 재검증 허브"**가 2026-07-20에 한 바퀴 완주했다 — 정본 데이터셋(LOD=SonyNOD/PASCAL=PASCALRAW real-RAW, Shuffle_split 642장) 교차검증 완료, 그 실측 근거로 **BLC 재보정(16/8→2/2) 배포**. 정성적 결론(저조도 모듈이 dark 조건에서 normal 상회)은 견고하게 재확인됨.
 - **Checker: SOTA 강화 4개 관문 전부 완료(2026-07-20)** — C0(dark50&gt;0.80)→**C1(dark16&gt;0.62) 정식 배포**, 오라클 라벨 재정의로 잔존오차의 89.6%가 라벨 아티팩트임을 확인해 **C1 재조정 불필요**로 결론. 상세: `isppipeline/hls/results/checker-status-2026-07-10.md` §4.
@@ -167,7 +173,7 @@ Input real-RAW Bayer (PASCAL RAW 밝음 / LOD RAW 저조도; 초기엔 pseudo-RA
 - **Stage 6 (보드 실장 + DPU end-to-end): 미착수** — 실물 ZCU104 필요, **보드 없이 할 수 있는 절차 중 유일하게 남은 것**. 목표 2의 효율(전력) 실증이 여기 걸림.
 - 실제 진행은 선형이 아니라 **나선형**(Stage 5까지 올라갔다 SW Stage 3으로 되돌아오는 되먹임 반복) — 상세는 `ROADMAP.md`.
 
-## 다음 방향
+## 2026년 8월 당시 후속 계획
 
 **즉시:** (1) YOLOv8s 교차 모델 검증 결과 회수·정리(노트북 RTX 5060에 인수인계, 진행 중), (2) SSDLite 교차검증(글루 코드 필요). 둘 다 이미 배포된 결정을 막지 않으며 논문 일반화 주장 보강용이다. 그 다음은 **Stage 6(보드) 착수** — checker→PR 트리거 체인은 fabric RTL로 구현·시뮬 검증됐고(2026-08-06, `checker_hysteresis.v` + xsim end-to-end PASS), 남은 선결 과제는 실배선(`hyst_flags` 포트, `drain_ready`↔RM `ap_idle`)과 ICAPE3/STARTUPE3 인스턴스화다 — 이것이 유일한 진짜 blocking item이다.
 

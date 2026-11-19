@@ -3,6 +3,10 @@ Fig4: absolute board mAP50-95 per subset: original deployed xmodel / existing we
 Fig5: new minus existing (both with SE fix), per seed, paired frame bootstrap 95% CI.
 Fig6: Lowlight minus Normal within each model (ISP effect), 95% CI.
 Fig7: effect of the SE fix itself on the existing weights (same calibration, same 400 frames): before vs after."""
+# NOTE (repository copy): these scripts document how each figure was drawn. They expect the original working layout under
+# DFXISP_RESULTS (default: current directory), e.g. dfx_live/v2_quant/dfx_live/*.json, ssd/fix/..., seeds/seeds_board/... .
+# The same measurement JSON files are published under docs/experiments/2026-10-v2-board/results/ in a flattened layout, so re-drawing
+# from this repository requires adjusting the input paths below. Optional Korean font: set DFXISP_FONT to a .ttf path.
 import json, csv
 from pathlib import Path
 import numpy as np
@@ -10,13 +14,14 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-font_manager.fontManager.addfont('/opt/data/home/.local/share/fonts/NotoSansKR.ttf')
+import os
+if os.environ.get('DFXISP_FONT'): font_manager.fontManager.addfont(os.environ['DFXISP_FONT'])
 plt.rcParams.update({'font.family': 'Noto Sans KR', 'axes.unicode_minus': False, 'font.size': 12})
-R = Path('/opt/data/work/blc16_dfx_board_20261014/v2_model_pilot'); OUT = R / 'figures'; OUT.mkdir(exist_ok=True)
+R = Path(os.environ.get('DFXISP_RESULTS', '.')); OUT = R / 'figures'; OUT.mkdir(exist_ok=True)
 fx = json.loads((R / 'ssd/fix/v2_quant/ssd_fixboard/analysis_fix.json').read_text())
 orig = json.loads((R / 'ssd/v2_quant/ssd_board/analysis3.json').read_text())
 SUB = [('night', '야간'), ('day', '주간'), ('mixed', '혼합')]
-ARMS = [('normal', 'Normal\n고정'), ('lowlight', 'Lowlight(BLC16)\n고정'), ('adaptive', 'Adaptive\n(오프라인 재생)')]
+ARMS = [('normal', 'Normal\n고정'), ('lowlight', 'Lowlight(BLC16)\n고정'), ('adaptive', 'Adaptive\n(오프라인)')]
 C_ORIG, C_OLD, C_NEW = '#B7C0C8', '#8495A5', '#479578'
 
 # ---- Fig4 (3 bars per arm)
@@ -36,7 +41,7 @@ for ax, (s, title) in zip(axs, SUB):
     ax.set_ylim(0, .72); ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False)
 axs[0].set_ylabel('mAP50-95 (보드 DPU, INT8)')
 h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=4, frameon=False, bbox_to_anchor=(.5, -.03))
-fig.suptitle('SSD-MobileNet 보드 실측 — SE 결함 수정 후', fontsize=17)
+fig.suptitle('SSD-MobileNet 보드 실측', fontsize=17)
 fig.tight_layout(rect=(0, .06, 1, .94)); p4 = OUT / 'fig4_ssd_board_absolute.png'; fig.savefig(p4, dpi=170, bbox_inches='tight'); plt.close(fig)
 
 # ---- Fig5
@@ -51,10 +56,10 @@ for ax, (s, title) in zip(axs, SUB):
     ax.axhline(0, color='k', lw=1, zorder=2); ax.set_xlim(-.9, 8.4)
     ax.set_xticks([1.3, 6.5], ['Normal 고정', 'Lowlight(BLC16) 고정'], fontsize=11); ax.set_title(title, pad=12)
     ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False)
-axs[0].set_ylabel('새 모델 − 기존 가중치 (mAP50-95, 둘 다 SE 수정)')
+axs[0].set_ylabel('새 모델 − 기존 가중치 (mAP50-95)')
 for si, c in enumerate(cols): axs[0].plot([], [], 'o', color=c, label=f'시드 {si}')
 h2, l2 = axs[0].get_legend_handles_labels(); fig.legend(h2, l2, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(.5, -.02)); axs[0].set_ylim(-.09, .09)
-fig.suptitle('SSD 기존 가중치 대비 향상량 — 시드별, 프레임 부트스트랩 95% 신뢰구간', fontsize=16)
+fig.suptitle('SSD-MobileNet 향상량 (95% 신뢰구간)', fontsize=16)
 fig.tight_layout(rect=(0, .05, 1, .94)); p5 = OUT / 'fig5_ssd_gain_over_old.png'; fig.savefig(p5, dpi=170, bbox_inches='tight'); plt.close(fig)
 
 # ---- Fig6
@@ -68,7 +73,7 @@ for ax, (s, title) in zip(axs, SUB):
     ax.axhline(0, color='k', lw=1, zorder=2); ax.set_xticks(range(4), [n[1] for n in names]); ax.set_title(title, pad=12)
     ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False); ax.set_xlim(-.6, 3.6)
 axs[0].set_ylabel('Lowlight − Normal (mAP50-95)'); axs[0].set_ylim(-.09, .05)
-fig.suptitle('SSD ISP 효과: 같은 모델에서 Lowlight(BLC16)와 Normal의 차이 (95% 신뢰구간)', fontsize=16)
+fig.suptitle('SSD-MobileNet ISP 효과 (95% 신뢰구간)', fontsize=16)
 fig.tight_layout(rect=(0, 0, 1, .94)); p6 = OUT / 'fig6_ssd_isp_effect.png'; fig.savefig(p6, dpi=170, bbox_inches='tight'); plt.close(fig)
 
 # ---- Fig7: SE fix effect on existing weights
@@ -83,7 +88,7 @@ for ax, (s, title) in zip(axs, SUB):
     ax.grid(axis='y', alpha=.22, zorder=0); ax.spines[['top', 'right']].set_visible(False)
 axs[0].set_ylabel('mAP50-95 (보드 DPU, 기존 가중치)')
 h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(.5, -.02))
-fig.suptitle('SE 결함 수정 자체의 효과 — 같은 가중치·같은 보정·같은 400장', fontsize=16)
+fig.suptitle('SSD-MobileNet SE 수정 전후', fontsize=16)
 fig.tight_layout(rect=(0, .05, 1, .94)); p7 = OUT / 'fig7_ssd_se_fix_effect.png'; fig.savefig(p7, dpi=170, bbox_inches='tight'); plt.close(fig)
 with (OUT / 'fig4_data.csv').open('w') as f:
     w = csv.writer(f); w.writerow(['subset', 'arm', 'orig_deployed_xmodel', 'old_weights_se_fix', 's0', 's1', 's2', 'new_mean']); w.writerows(rows)

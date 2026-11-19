@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""튜토리얼 4단계: 실제 RAW 샘플 6장 -> checker -> ISP 2종 -> YOLOv8n 검출.
+"""PC 통합 실습: 실제 RAW 샘플 6장 -> checker -> ISP 2종 -> YOLOv8n 검출.
 
-선행 저장소 4개를 같은 폴더(작업 폴더)에 받아 두면 보드 없이 PC에서 돈다.
+ISP·FPGA·AI 저장소 3개를 같은 폴더(작업 폴더)에 받아 두면 보드 없이 PC에서 돈다.
   python isp_detector_demo.py [--root 작업폴더] [--save 결과폴더]
 
 각 프레임마다 (1) checker가 고른 모드, (2) default_isp와 lowlight_isp 출력에
@@ -22,7 +22,12 @@ ap.add_argument("--save", type=Path, default=None, help="ISP 출력 PNG를 저�
 ap.add_argument("--conf", type=float, default=0.25)
 args = ap.parse_args()
 
-root = args.root
+root = args.root.resolve()
+for repo, item in (("JNU_DFXISP_ISP", "python/checker.py"),
+                   ("JNU_DFXISP_FPGA", "data"),
+                   ("JNU_DFXISP_AI", "models/yolov8n/yolov8n.pt")):
+    if not (root / repo / item).exists():
+        ap.error(f"필요한 실습 파일이 없습니다: {root / repo / item}")
 sys.path.insert(0, str(root / "JNU_DFXISP_ISP" / "python"))
 import checker  # noqa: E402
 import default_isp_pipeline as DP  # noqa: E402
@@ -55,7 +60,7 @@ def iou(a, b):
 
 
 def detect(rgb):
-    r = model.predict(rgb[..., ::-1].copy(), imgsz=640, conf=args.conf, verbose=False)[0]
+    r = model.predict(rgb[..., ::-1].copy(), imgsz=640, conf=args.conf, device="cpu", verbose=False)[0]
     H, W = rgb.shape[:2]
     return [(int(c), *(b / [W, H, W, H]))
             for c, b in zip(r.boxes.cls.tolist(), r.boxes.xyxy.cpu().numpy())]
@@ -63,7 +68,7 @@ def detect(rgb):
 
 def match(gt, pr):
     used, tp = set(), 0
-    for p in sorted(pr, key=lambda x: 0):
+    for p in pr:
         best, bi = 0.0, None
         for i, g in enumerate(gt):
             if i in used or g[0] != p[0]:
@@ -82,7 +87,10 @@ tot = {"default_isp": [0, 0, 0], "lowlight_isp": [0, 0, 0]}
 for ds in ("sonynod_test", "pascalraw_test"):
     d = root / "JNU_DFXISP_FPGA" / "data" / ds
     meta = {r["stem"]: r for r in csv.DictReader(open(d / "frames_meta.csv"))} if (d / "frames_meta.csv").exists() else {}
-    for f in sorted((d / "raw_bin").glob("*.bin")):
+    frames = sorted((d / "raw_bin").glob("*.bin"))
+    if len(frames) != 3:
+        ap.error(f"{d}에 RAW 샘플 3장이 필요합니다 (현재 {len(frames)}장).")
+    for f in frames:
         raw = np.fromfile(f, dtype="<u2")
         if ds == "sonynod_test":
             w, h = 5472, 3648
@@ -90,7 +98,10 @@ for ds in ("sonynod_test", "pascalraw_test"):
             w, h = int(meta[f.stem]["w"]), int(meta[f.stem]["h"])
         assert raw.size == w * h, (f, raw.size, w * h)
         mode, dr = checker.selected_mode(raw, w, h), checker.dark_ratio(raw)
-        gt = load_labels(d / "labels" / f"{f.stem}.txt")
+        label = d / "labels" / f"{f.stem}.txt"
+        if not label.is_file():
+            ap.error(f"정답 라벨이 없습니다: {label}")
+        gt = load_labels(label)
         for arm, fn in (("default_isp", DP.run_default_isp), ("lowlight_isp", LP.run_lowlight_isp)):
             out = fn(raw, w, h)
             if args.save:
@@ -105,4 +116,5 @@ for ds in ("sonynod_test", "pascalraw_test"):
             print(f"{ds[:5]+'/'+f.stem:<24}{mode:<10}{dr:>7.3f}  {arm:<13}{len(gt):>4}{len(pr):>5}{tp:>4}{rec:>7.2f}{pre:>7.2f}")
 print()
 for arm, (g, p, tp) in tot.items():
-    print(f"합계 {arm:<13} 정답 {g} / 검출 {p} / 맞춤 {tp}  -> 재현율 {tp/g:.2f}, 정밀도 {tp/p:.2f}")
+    rec, pre = (tp / g if g else 0), (tp / p if p else 0)
+    print(f"합계 {arm:<13} 정답 {g} / 검출 {p} / 맞춤 {tp}  -> 재현율 {rec:.2f}, 정밀도 {pre:.2f}")

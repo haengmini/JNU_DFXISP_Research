@@ -1,0 +1,23 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-396,-355",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port m_axi_gmem0 -pg 1 -lvl 2 -x 410 -y 20 -defaultsOSRD
+preplace port m_axi_gmem1 -pg 1 -lvl 2 -x 410 -y 40 -defaultsOSRD
+preplace port s_axi_control -pg 1 -lvl 0 -x -20 -y 60 -defaultsOSRD
+preplace port port-id_ap_clk -pg 1 -lvl 0 -x -20 -y 20 -defaultsOSRD
+preplace port port-id_ap_rst_n -pg 1 -lvl 0 -x -20 -y 40 -defaultsOSRD
+preplace inst LowlightISP_0 -pg 1 -lvl 1 -x 200 -y -80 -defaultsOSRD
+preplace netloc ap_clk_1 1 0 1 0 -80n
+preplace netloc ap_rst_n_1 1 0 1 20 -60n
+preplace netloc LowlightISP_0_m_axi_gmem0 1 1 1 390 -100n
+preplace netloc LowlightISP_0_m_axi_gmem1 1 1 1 380 -80n
+preplace netloc s_axi_control_1 1 0 1 10 -100n
+levelinfo -pg 1 -20 200 410
+pagesize -pg 1 -db -bbox -sgen -180 -340 570 140
+"
+}
+
