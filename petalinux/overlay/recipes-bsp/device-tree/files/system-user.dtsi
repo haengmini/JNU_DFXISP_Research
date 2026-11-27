@@ -1,0 +1,57 @@
+/include/ "system-conf.dtsi"
+/ {
+	/* NormalISP DMA buffer: 16 MiB physically reserved DDR @0x70000000, exposed as UIO
+	   (1368x912 layout: raw12 @+0x000000 (2.38 MiB), rgb888 @+0x300000 (4.76 MiB); 2026-10-07).
+	   CMA(cma=512M) ends at 0x70000000, so this does not overlap it. */
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		normalisp_reserved: buffer@70000000 {
+			no-map;
+			reg = <0x0 0x70000000 0x0 0x01000000>;
+		};
+	};
+
+	normalisp_buffer: normalisp-buffer@70000000 {
+		compatible = "generic-uio";
+		linux,uio-name = "normalisp-buffer";
+		reg = <0x0 0x70000000 0x0 0x01000000>;
+	};
+};
+
+/* ISP reconfigurable-partition control registers @0xA000_0000 -> generic-uio.
+   The register map is identical for the Normal and Lowlight RMs (same HLS control interface);
+   the DTG names this node after the first RM (NormalISPIdle). Which RM is loaded is a runtime fact. */
+&isp_rp_NormalISP_0 {
+	compatible = "generic-uio";
+	linux,uio-name = "isp-control";
+};
+
+/* DFX Controller @0xA200_0000 (PG374). */
+&dfx_controller_0 {
+	compatible = "generic-uio";
+	linux,uio-name = "dfx-controller";
+};
+
+/* Static scene checker: control @0xA300_0000, status @0xA301_0000 (two 64 KiB blocks). */
+&checker_ip_0 {
+	compatible = "generic-uio";
+	linux,uio-name = "checker";
+};
+
+/* Frame-idle permit / guard control GPIO @0xA302_0000 (AXI GPIO dual). */
+&frame_idle_permit_gpio {
+	compatible = "generic-uio";
+	linux,uio-name = "frame-idle-gpio";
+};
+
+/* DPUCZDX8G @0xA100_0000 (Vivado flow, no XRT): drivers/misc/xlnx_dpu.c binds on
+   "xlnx,dpuczdx8g-4.1" and needs interrupt-names "dpu0_interrupt"
+   (Documentation/devicetree/bindings/misc/xlnx,dpu.yaml). DTG should already
+   emit both for the xilinx.com:ip:dpuczdx8g:4.1 instance; pinned here anyway. */
+&dpuczdx8g_0 {
+	compatible = "xlnx,dpuczdx8g-4.1";
+	interrupt-names = "dpu0_interrupt";
+};

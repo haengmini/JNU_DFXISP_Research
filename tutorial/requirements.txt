@@ -1,4 +1,0 @@
-numpy==2.2.6
-ultralytics==8.4.174
-matplotlib
-Pillow

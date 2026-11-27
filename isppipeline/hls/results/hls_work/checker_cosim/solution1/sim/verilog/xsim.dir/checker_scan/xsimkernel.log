@@ -1,7 +1,0 @@
-Running: ./xsim.dir/checker_scan/xsimk -tclbatch checker_scan.tcl
-Design successfully loaded
-Design Loading Memory Usage: 20300 KB (Peak: 20300 KB)
-Design Loading CPU Usage: 0 ms
-Simulation completed
-Simulation Memory Usage: 94032 KB (Peak: 159568 KB)
-Simulation CPU Usage: 0 ms

@@ -1,8 +1,0 @@
-instance,module,BRAM_18K,DSP,FF,LUT,role
-total,dfxisp_accel,9,24,5536,8264,unified top (both RM modes + AXI infra; adversarial-review fixes applied)
-control_s_axi_U,control_s_axi,0,0,464,776,AXI-Lite control (4 scalar metadata out ports)
-gmem0_m_axi_U,gmem0_m_axi,1,0,696,734,AXI master (raw_bayer in)
-gmem1_m_axi_U,gmem1_m_axi,2,0,665,625,AXI master (rgb_out out)
-mul_32s_32s_32_1_1_U73,mul_32s_32s_32_1_1,0,3,0,20,shared multiplier
-grp_p_anonymous_namespace_run_normal_fu_255,run_normal,1,12,1785,3108,RM_NORMAL_TONE (baseline core12 + gain1.25x + gamma2.0)
-grp_p_anonymous_namespace_run_low_light_fu_269,run_low_light,5,9,1295,2110,RM_LOW_LIGHT_TONE (fused 2x2 binning-demosaic + baseline core12 + gain2.0x + gamma2.0)

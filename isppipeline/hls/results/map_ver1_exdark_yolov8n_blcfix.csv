@@ -1,5 +1,0 @@
-pipeline,dataset,arm,mAP_50_95,mAP_50,model,n
-ver1,ExDark,none,0.1561,0.3064,yolov8n.pt,71
-ver1,ExDark,normal,0.0826,0.1616,yolov8n.pt,71
-ver1,ExDark,lowlight,0.1043,0.1971,yolov8n.pt,71
-ver1,ExDark,adaptive,0.1018,0.1943,yolov8n.pt,71
