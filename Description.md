@@ -114,7 +114,7 @@
 
 시스템은 **PS·DDR4**, **PL 정적 요소(Static Logic)**, **PL 재구성 영역(RP, Reconfigurable Partition)**의 3개 계층으로 분리되며, **영상 데이터 경로**(`RAW → 선택된 ISP → DDR RGB → PS 전처리 → DPU`)와 **교체 제어 경로**(`RAW 통계 → 모드 요청 → 안전 조건 확인 → 비트스트림 적재`)를 분리해 운용한다. ISP와 DPU는 DDR로만 데이터를 주고받으므로 ISP를 교체하는 동안에도 DPU와 정적 제어 회로는 그대로 유지된다(단, ISP 영상 처리 자체는 처리 중 회로 변경을 막기 위해 프레임 사이에서만 정지한다).
 
-![그림 4.1](paper_fig/png_v2/fig4_1_architecture.png)
+![그림 4.1](paper_fig/fig4_1_architecture.png)
 
 **그림 4.1. DFX 기반 조도 적응형 ISP 아키텍처.** 위쪽은 데이터 경로(Bayer RAW → ISP 파티션 → RGB → PS → DPU), 점선 상자는 제어 경로(checker → 전환 보호 회로 → DFX Controller → ICAPE3)이다. PS 제어 프로그램은 허가·확정을 주고, 부분 비트스트림은 DDR에서 DFX Controller로 적재된다.
 
@@ -129,13 +129,13 @@
 
 #### Scene Checker Schmitt 히스테리시스 상태 전이
 
-![그림 4.3](paper_fig/png_v2/fig4_3_checker.png)
+![그림 4.3](paper_fig/fig4_3_checker.png)
 
 **그림 4.3. (a) 프레임별 조도 판정과 (b) 히스테리시스 상태 전이.** (a) `checker_scan`이 어두운 화소 수(raw < 256)를 세고, 재구성 요청·진행 중이면 결정을 보류하며, 전환 후 1프레임 이상 유지된 경우에만 64% 초과 시 `LOW_LIGHT`, 60% 미만 시 `NORMAL`로 판정하고 그 사이에서는 현재 모드를 유지한다. (b) 중심 62%, 진입 64%·이탈 60%의 상태 전이 구간이다. 리셋 시 초기 모드는 `NORMAL`이다.
 
 #### PL 하드웨어 트리거 · PS 안전 허가(permit) 협조 시퀀스
 
-![그림 4.4](paper_fig/png_v2/fig4_4_safe_swap.png)
+![그림 4.4](paper_fig/fig4_4_safe_swap.png)
 
 **그림 4.4. DFX 교체 절차.** ① 허가(유휴 상태 확인) → ② 확정(새 요청 차단) → ③ 대기(진행 중 과정 완료) → ④ 분리(비트스트림 로드) → ⑤ 검증(대상 RM 확인 + 해제) → ⑥ 실행(허가 해제, ISP 실행) 순서이다. 모드가 유지되면 교체를 취소하고 현재 ISP를 실행하며, ②~⑤ 단계에서 오류가 나면 FAULT 상태로 허가·활성화를 해제하고 정지한다. PS 쪽은 `controller.py`가 `permit`·`commit`을 설정·해제한다.
 
@@ -143,7 +143,7 @@
 
 ### 구현과 검증 환경
 
-![그림 1.1](paper_fig/png_v2/fig1_1_scope.png)
+![그림 1.1](paper_fig/fig1_1_scope.png)
 
 **그림 1.1. 개발 환경과 플랫폼.**
 
@@ -177,7 +177,7 @@
 
 ## 연구 흐름
 
-![그림 5.1](paper_fig/png_v2/fig5_1_development_flow.png)
+![그림 5.1](paper_fig/fig5_1_development_flow.png)
 
 **그림 5.1. 개발 및 평가 과정.** ① ISP 설계(Python 기초 모델 → Vitis HLS C-Sim·C-Synth·C/RTL 공동 시뮬레이션 → IP), ② 하드웨어 플랫폼(Vivado 블록 디자인·DFX 설정·배치 배선·호환성 검증 → 전체·부분 비트스트림, XSA), ③ 시스템 소프트웨어(PetaLinux 이미지·제어 응용·xmodel), ④ 검출 모델(Vitis AI 학습·양자화·컴파일)을 거쳐 ⑤ ZCU104 보드에서 조도 판정 시 부분 비트스트림으로 ISP를 교체하고 ⑥ 교체 시간·전력·mAP를 측정한다. 아래 단계별 기록에서 보듯 HW 구현과 실센서 RAW 검증 결과는 SW 단계의 알고리즘·상수 재검증에 다시 반영하였다.[^3]
 
@@ -247,7 +247,7 @@ extern "C" void NormalISP(
 
 일반 조도용 ISP RM의 정수 연산 HLS 구현(`run_normal_isp`)이다. 최상위 `NormalISP`는 <kbd>AWB_ON</kbd> 고정이며 입력 해상도($H \times W$, 보드 실험 기준 `1368×912`)를 보존해 밝은 장면의 공간 세부 정보를 유지하는 주력 ISP로 동작한다.
 
-![그림 4.2](paper_fig/png_v2/fig4_2_isp_pipelines.png)
+![그림 4.2](paper_fig/fig4_2_isp_pipelines.png)
 
 **그림 4.2. (a) NormalISP와 (b) LowlightISP.** (a) NormalISP: RGGB 입력에 Bayer BLC(레벨 32, `*258 >> 8`)와 위치별 Q8 이득(R=286, G=256, B=307)을 적용한다. 3×3 양선형 디모자이킹 후 Gray-World AWB 이득을 적용한다. 3×3 CCM의 음수 결과는 0으로 제한한 뒤 `>> 8`로 스케일을 복원한다. 12비트 값을 `>> 4`로 8비트로 변환해 감마 2.0 LUT를 적용하고, 원본 해상도의 RGB32(`0x00RRGGBB`)를 출력한다.
 
@@ -512,7 +512,7 @@ DFX Controller와 Zynq UltraScale+ `ICAPE3` 프리미티브를 연결하는 PL �
 
 ### 2.3 DFX 구현과 최종 연결 구조
 
-![그림 4.5](paper_fig/png_v2/fig4_5_ip_composition.png)
+![그림 4.5](paper_fig/fig4_5_ip_composition.png)
 
 **그림 4.5. PL 정적 요소와 재구성 영역의 IP.**
 
@@ -730,11 +730,11 @@ TF의 `dpuczdx8g_0`은 B4096·URAM 구성으로, 보드 조회에서 지문 `0x1
 
 **그림 5.5. (a) 조도 판정 비율과 (b) 프레임당 ISP 단계 에너지.**
 
-![그림 5.6](paper_fig/fig5_day_processing_example.png)
+![그림 5.6](paper_fig/fig5_day_processing_example_large_text.png)
 
 **그림 5.6. 주간 프레임의 처리 과정과 검출 결과 예.**
 
-![그림 5.7](paper_fig/fig5_night_processing_example.png)
+![그림 5.7](paper_fig/fig5_night_processing_example_large_text.png)
 
 **그림 5.7. 야간 프레임의 처리 과정과 검출 결과 예.**
 
